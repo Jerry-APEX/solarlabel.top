@@ -1,0 +1,44 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get a Factory Quote for Solar Label Kits | Solarlabel</title><meta name="description" content="Request a quote for solar PV, battery or off-grid warning label kits. Proof before print, SAA v1.2 wording, from 100 kits, samples in about 2 days.">
+<link rel="canonical" href="https://www.solarlabel.top/quote.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Solarlabel">
+<meta property="og:title" content="Get a Factory Quote for Solar Label Kits | Solarlabel"><meta property="og:description" content="Request a quote for solar PV, battery or off-grid warning label kits. Proof before print, SAA v1.2 wording, from 100 kits, samples in about 2 days.">
+<meta property="og:url" content="https://www.solarlabel.top/quote.html"><meta property="og:image" content="https://www.solarlabel.top/assets/img/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/solarlabel-logo.svg"><link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Solarlabel", "url": "https://www.solarlabel.top", "logo": "https://www.solarlabel.top/assets/solarlabel-logo.svg", "email": "jerry@solarlabel.top", "description": "Independent factory in Dongguan, China making solar PV and battery warning label kits for Australian installers, wholesalers and distributors.", "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "jerry@solarlabel.top", "telephone": "+8619120719547", "areaServed": ["AU", "NZ"], "availableLanguage": ["English", "Chinese"]}}</script></head><body><header class="top"><div class="wrap">
+<a class="brand" href="/"><span class="brand-mark"><span></span></span>Solarlabel</a>
+<nav class="nav" id="nav"><a href="/kits/">Label Kits</a><a href="/custom-label-kits.html">Custom & OEM</a><a href="/saa-labelling-requirements.html">SAA Guide</a><a href="/installation-guide.html">Install Guide</a><a href="/learn/">Learn</a><a href="/faq.html">FAQ</a></nav>
+<a class="btn btn-y btn-sm" href="/quote.html">Get a quote</a>
+<button class="menu" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="Menu">Menu</button>
+</div></header><section class="hero" style="padding:0"><div class="wrap" style="align-items:start">
+<div><span class="eyebrow">Factory quote · Reply within 1 business day</span><h1>Get a quote for solar label kits</h1>
+<p class="lead">Tell us the system type and quantity, or attach your current kit by email. We send a PDF proof of every label and tiered factory pricing.</p>
+<ul class="checks" style="color:#e2e8f0"><li>Wording checked against SAA v1.2</li><li>Lithium ES sign with UN 3480, DANGER signs ≥175 mm</li><li>Generic or your brand, from 100 kits</li><li>Samples in about 2 days, bulk in about 7 days</li></ul>
+<p style="color:#cbd5e1">Prefer chat? <a style="color:var(--yellow)" href="https://wa.me/8619120719547?text=Hi%20Solarlabel%2C%20I%20need%20a%20quote%20for%20solar%20label%20kits." rel="noopener">WhatsApp +86 191 2071 9547</a></p></div>
+<form class="form" id="qf" onsubmit="return sendQuote(event)">
+<h3 style="margin:0">Quote request</h3>
+<div class="row"><div><label for="n">Name</label><input id="n" required></div><div><label for="co">Company</label><input id="co"></div></div>
+<div class="row"><div><label for="em">Email</label><input id="em" type="email" required></div><div><label for="ct">Country</label><select id="ct"><option>Australia</option><option>New Zealand</option><option>Other</option></select></div></div>
+<div class="row"><div><label for="k">Kit</label><select id="k"><option value="grid-pv-label-kit">Grid-connected PV Label Kit</option><option value="battery-bess-label-kit">Battery / BESS Label Kit</option><option value="off-grid-label-kit">Off-grid System Label Kit</option><option value="custom">Custom / OEM kit</option><option value="mixed">PV + battery combined</option></select></div><div><label for="q">Quantity (kits)</label><input id="q" inputmode="numeric" placeholder="e.g. 500"></div></div>
+<label for="m">Notes</label><textarea id="m" placeholder="Inverter / battery brand, label list, branding…"></textarea>
+<button class="btn btn-y" type="submit">Send quote request</button>
+<small>Opens your email app with the details filled in. Attach kit photos or PDFs there.</small></form></div></section>
+<script>
+const p=new URLSearchParams(location.search).get('kit');if(p){const s=document.getElementById('k');[...s.options].forEach(o=>{if(o.value===p)s.value=p})}
+function sendQuote(e){e.preventDefault();const g=i=>document.getElementById(i).value;
+const b=`Name: ${g('n')}\nCompany: ${g('co')}\nEmail: ${g('em')}\nCountry: ${g('ct')}\nKit: ${document.getElementById('k').selectedOptions[0].text}\nQuantity: ${g('q')}\n\n${g('m')}`;
+window.gtag&&gtag('event','generate_lead',{method:'quote_form'});
+location.href='mailto:jerry@solarlabel.top?subject='+encodeURIComponent('Quote request – '+(g('co')||g('n')))+'&body='+encodeURIComponent(b);return false}
+</script><footer><div class="wrap"><div class="cols">
+<div><a class="brand" href="/" style="color:#fff"><span class="brand-mark"><span></span></span>Solarlabel</a>
+<p style="margin-top:14px">Factory-direct solar PV and battery label kits for Australian installers, wholesalers and distributors. Printed, cut and packed in our own factory in Dongguan, China.</p>
+<a href="mailto:jerry@solarlabel.top">jerry@solarlabel.top</a><a href="https://wa.me/8619120719547?text=Hi%20Solarlabel%2C%20I%20need%20a%20quote%20for%20solar%20label%20kits." rel="noopener">WhatsApp +86 191 2071 9547</a></div>
+<div><h4>Label kits</h4><a href="/kits/grid-pv-label-kit.html">Grid-connected PV Label Kit</a><a href="/kits/battery-bess-label-kit.html">Battery / BESS Label Kit</a><a href="/kits/off-grid-label-kit.html">Off-grid System Label Kit</a><a href="/custom-label-kits.html">Custom &amp; OEM kits</a></div>
+<div><h4>Resources</h4><a href="/saa-labelling-requirements.html">SAA labelling requirements</a><a href="/installation-guide.html">Where each label goes</a><a href="/downloads.html">Downloads</a><a href="/learn/">Learn</a></div>
+<div><h4>Company</h4><a href="/about.html">Factory &amp; quality</a><a href="/faq.html">FAQ</a><a href="/quote.html">Get a quote</a></div>
+</div><div class="legal">© 2026 Solarlabel. Independent manufacturer, not affiliated with Solar Accreditation Australia (SAA), the Clean Energy Regulator or any inverter or battery brand. Product wording is checked against public SAA guidance; the installer remains responsible for compliance on site.</div></div></footer>
+<a class="wa" href="https://wa.me/8619120719547?text=Hi%20Solarlabel%2C%20I%20need%20a%20quote%20for%20solar%20label%20kits." rel="noopener">WhatsApp</a>
+<script>document.querySelectorAll('a[href^="mailto:"],a[href*="wa.me"]').forEach(a=>a.addEventListener('click',()=>{window.gtag&&gtag('event','generate_lead',{method:a.href.startsWith('mailto')?'email':'whatsapp'})}));</script>
+</body></html>

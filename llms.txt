@@ -1,0 +1,32 @@
+# Solarlabel
+
+> Solarlabel is an independent factory in Dongguan, China that makes solar PV, battery (BESS) and off-grid warning label kits for Australian installers, wholesalers and distributors. Kit wording is checked against SAA Labelling Support – Grid-connected Systems v1.2 (1 September 2026). Not affiliated with SAA.
+
+Contact: jerry@solarlabel.top · WhatsApp +86 191 2071 9547 · Quote: https://www.solarlabel.top/quote.html
+
+## Label kits
+- [Grid-connected PV Label Kit](https://www.solarlabel.top/kits/grid-pv-label-kit.html): Everything a rooftop PV install needs: site information, PV DP sign, disconnection point, ceiling-space, switchboard and shutdown labels.
+- [Battery / BESS Label Kit](https://www.solarlabel.top/kits/battery-bess-label-kit.html): ES sign with the correct UN number, DANGER signs at 175 mm+, restricted access, multiple mode inverter, alternative supply and battery shutdown labels.
+- [Off-grid System Label Kit](https://www.solarlabel.top/kits/off-grid-label-kit.html): Compact kit for stand-alone power systems: DANGER signs, ES sign, D.C. isolator warnings, numbered isolators and an off-grid shutdown procedure.
+- [Custom & OEM kits](https://www.solarlabel.top/custom-label-kits.html): kits made to the buyer's label schedule and brand, from 100 kits.
+
+## Reference
+- [SAA labelling requirements summary](https://www.solarlabel.top/saa-labelling-requirements.html)
+- [Where each label goes](https://www.solarlabel.top/installation-guide.html)
+- [Downloads](https://www.solarlabel.top/downloads.html)
+
+## Guides
+- [Ceiling-space solar D.C. cable sign (SIGN13): what changed in v1.2](https://www.solarlabel.top/learn/ceiling-space-dc-cable-sign-sign13.html): The ceiling-space hazardous D.C. voltage sign goes next to the access point. SAA v1.2 updated the example photo so the yellow warning sits above the text.
+- [Which UN number goes on the ES sign for a lithium battery?](https://www.solarlabel.top/learn/es-sign-un-number-lithium-battery.html): The ES reflective sign must show the UN number of the battery chemistry. For lithium-ion it is UN 3480, not the UN 2794 example in the SAA guide.
+- [PV string disconnection point labels: sizes, wording and placement](https://www.solarlabel.top/learn/pv-string-disconnection-point-labels.html): Two labels are needed at a PV disconnection point - one within 100 mm on both cables and one within 300 mm on the module or structure, with 10 mm letters.
+- [Shutdown procedure labels: why the wording must match your switch labels](https://www.solarlabel.top/learn/shutdown-procedure-label-terminology.html): Every isolator and switch label must use the same name as the shutdown procedure. Mismatched names are a common labelling non-compliance.
+
+## Key facts
+- Do your kits follow the current SAA labelling guidance?: We check every Australian kit against SAA Labelling Support – Grid-connected Systems v1.2 (1 September 2026) and SIGN13 v1.1 before we send the proof. You approve every label before printing. The installer remains responsible for compliance on site.
+- Which UN number goes on the ES sign for lithium batteries?: The ES sign must show the UN number for the primary battery chemistry. For lithium-ion batteries that is UN 3480. The SAA guide shows UN 2794 only as an example (lead-acid, wet filled).
+- What size do the DANGER signs need to be?: SAA guidance states the minimum size of a danger sign is 175 mm × 175 mm. Our standard battery DANGER signs are made at or above that size.
+- Can you match the kit we sell today?: Yes. Send photos, a PDF or your label list. We match wording, sizes, count and packing, correct obvious errors, and send a full proof.
+- Can you remove or add our brand and phone number?: Yes. We print generic kits with no brand, or add your logo, product code, barcode and an installer contact card.
+- What materials do you offer?: Printed self-adhesive vinyl with UV-resistant lamination, reflective film for PV/ES/EV signs, and engraved 1.5 mm phenolic plaques for outdoor locations. Ask for the material matching each location.
+- What is the minimum order and lead time?: Custom kits start from 100 kits. Sample kits are usually ready in about 2 days and bulk orders in about 7 days after proof approval, depending on quantity.
+- Are you affiliated with Solar Accreditation Australia?: No. Solarlabel is an independent manufacturer. We reference SAA's public documents so buyers can check the requirements themselves.
