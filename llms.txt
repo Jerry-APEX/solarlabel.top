@@ -17,10 +17,14 @@ Contact: jerry@solarlabel.top · WhatsApp +86 191 2071 9547 · Quote: https://ww
 - [Downloads](https://www.solarlabel.top/downloads.html)
 
 ## Guides
+- [Battery cable markers: how often must BATTERY labels be fitted?](https://www.solarlabel.top/learn/battery-cable-marking-every-2m.html): Battery cables must be marked with coloured BATTERY labels at intervals not exceeding 2 m. How to plan the number of markers per install.
+- [How big must a battery DANGER sign be? (175 × 175 mm minimum)](https://www.solarlabel.top/learn/battery-danger-sign-size.html): Battery DANGER signs must be at least 175 mm × 175 mm. What the signs say, where they go and how to avoid undersized signs in your kit.
 - [Ceiling-space solar D.C. cable sign (SIGN13): what changed in v1.2](https://www.solarlabel.top/learn/ceiling-space-dc-cable-sign-sign13.html): The ceiling-space hazardous D.C. voltage sign goes next to the access point. SAA v1.2 updated the example photo so the yellow warning sits above the text.
 - [Which UN number goes on the ES sign for a lithium battery?](https://www.solarlabel.top/learn/es-sign-un-number-lithium-battery.html): The ES reflective sign must show the UN number of the battery chemistry. For lithium-ion it is UN 3480, not the UN 2794 example in the SAA guide.
+- [How to order a custom solar label kit from a factory](https://www.solarlabel.top/learn/how-to-order-custom-solar-label-kit.html): Step-by-step process for wholesalers and installers ordering a custom or own-brand solar PV and battery label kit: label list, proof, sample and bulk.
 - [PV string disconnection point labels: sizes, wording and placement](https://www.solarlabel.top/learn/pv-string-disconnection-point-labels.html): Two labels are needed at a PV disconnection point - one within 100 mm on both cables and one within 300 mm on the module or structure, with 10 mm letters.
 - [Shutdown procedure labels: why the wording must match your switch labels](https://www.solarlabel.top/learn/shutdown-procedure-label-terminology.html): Every isolator and switch label must use the same name as the shutdown procedure. Mismatched names are a common labelling non-compliance.
+- [What labels does a solar and battery install need in Australia? (Checklist)](https://www.solarlabel.top/learn/solar-battery-label-checklist-australia.html): Checklist of the main solar PV and battery labels for Australian installs, with sizes, placement and the AS/NZS clause each one comes from.
 
 ## Key facts
 - Which standards are your Australian kits designed around?: Our kits are designed around the labelling clauses of AS/NZS 5033 (PV arrays), AS/NZS 5139 (battery systems), AS/NZS 4777.1 (inverter connection) and AS/NZS 3000 (wiring rules). We also use the public SAA labelling support guide as a reference when preparing proofs. You approve every label before printing; the installer remains responsible for compliance on site.

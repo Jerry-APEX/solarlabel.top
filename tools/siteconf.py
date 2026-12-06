@@ -12,6 +12,10 @@ SITE = {
     "ga4_id": "",            # e.g. "G-XXXXXXX"
     "google_ads_id": "",     # e.g. "AW-123456789"
     "gsc_verification": "",  # Google Search Console meta token
+    "bing_verification": "",  # Bing Webmaster Tools meta token
+    # Google Ads conversion labels (Ads > Goals > Conversions > tag setup), e.g. "AbC-D_efG-hIjk".
+    "ads_label_quote": "",     # quote form submitted (primary conversion)
+    "ads_label_contact": "",   # WhatsApp / email click (secondary conversion)
 }
 
 # Factory facts: taken from the Solarlabel site draft (Nov 2026). Confirm before going live.

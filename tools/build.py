@@ -24,6 +24,8 @@ ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Solar
 def head(title, desc, path, extra="", ogimg="/assets/img/og-cover.jpg", noindex=False):
     url = SITE["url"] + path
     tags = ""
+    if SITE.get("bing_verification"):
+        tags += f'<meta name="msvalidate.01" content="{SITE["bing_verification"]}">'
     if SITE["gsc_verification"]:
         tags += f'<meta name="google-site-verification" content="{SITE["gsc_verification"]}">'
     gid = SITE["ga4_id"] or SITE["google_ads_id"]
@@ -50,8 +52,19 @@ def header(active):
 <button class="menu" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="Menu">Menu</button>
 </div></header>'''
 
+def track_js():
+    aw = SITE["google_ads_id"]
+    lq, lc = SITE.get("ads_label_quote", ""), SITE.get("ads_label_contact", "")
+    return ("(function(){var q=new URLSearchParams(location.search),k=['gclid','utm_source','utm_medium','utm_campaign','utm_term'],o={};"
+            "k.forEach(function(x){if(q.get(x))o[x]=q.get(x)});if(Object.keys(o).length){o.landing=location.pathname;try{localStorage.setItem('sl_src',JSON.stringify(o))}catch(e){}}})();"
+            "function slSrc(){try{var o=JSON.parse(localStorage.getItem('sl_src')||'{}');return Object.keys(o).map(function(k){return k+'='+o[k]}).join(' ')||'direct/organic'}catch(e){return 'unknown'}}"
+            "function slLead(m){if(!window.gtag)return;gtag('event','generate_lead',{method:m});"
+            + (f"var l=m==='quote_form'?'{lq}':'{lc}';if(l)gtag('event','conversion',{{send_to:'{aw}/'+l}});" if aw else "")
+            + "}")
+
 def footer():
     kits = "".join(f'<a href="/kits/{k["slug"]}.html">{k["name"]}</a>' for k in KITS)
+    TRACK_JS = track_js()
     return f'''<footer><div class="wrap"><div class="cols">
 <div><a class="brand" href="/" aria-label="Solarlabel home"><img src="/assets/solarlabel-logo-white.svg" alt="Solarlabel" width="230" height="47"></a>
 <p style="margin-top:14px">Factory-direct solar PV and battery label kits for Australian installers, wholesalers and distributors. Printed, cut and packed in our own factory in Dongguan, China.</p>
@@ -61,7 +74,8 @@ def footer():
 <div><h4>Company</h4><a href="/about.html">Factory &amp; quality</a><a href="/faq.html">FAQ</a><a href="/quote.html">Get a quote</a></div>
 </div><div class="legal">© {datetime.date.today().year} Solarlabel. Independent manufacturer, not affiliated with Solar Accreditation Australia (SAA), the Clean Energy Regulator or any inverter or battery brand. Kits are designed around the labelling clauses of the AS/NZS standards; the installer remains responsible for compliance on site.</div></div></footer>
 <a class="wa" href="{WA}" rel="noopener">WhatsApp</a>
-<script>document.querySelectorAll('a[href^="mailto:"],a[href*="wa.me"]').forEach(a=>a.addEventListener('click',()=>{{window.gtag&&gtag('event','generate_lead',{{method:a.href.startsWith('mailto')?'email':'whatsapp'}})}}));</script>
+<script>{TRACK_JS}
+document.querySelectorAll('a[href^="mailto:"],a[href*="wa.me"]').forEach(a=>a.addEventListener('click',()=>slLead(a.href.startsWith('mailto')?'email':'whatsapp')));</script>
 </body></html>'''
 
 def crumbs(items):
@@ -130,8 +144,8 @@ def page_home(arts):
 <ul class="ticks"><li>Proof before print</li><li>Grid kit 56 pcs · Battery kit 33 pcs</li><li>DANGER signs ≥175 mm</li><li>From 100 kits</li></ul>
 </div><div class="hero-art">
 <img class="h-site" src="/assets/labels/pv-site-information.webp" alt="PV (Solar) site information sign" width="1201" height="846">
-<img class="h-es" src="/assets/labels/b7-es-sign.webp" alt="ES reflective sign" width="881" height="873">
-<img class="h-pv" src="/assets/labels/g56-pv-dp.webp" alt="PV DP reflective sign" width="863" height="856">
+<img class="h-es" src="/assets/labels/hero-es-sign.webp" alt="ES reflective sign" width="881" height="873">
+<img class="h-pv" src="/assets/labels/hero-pv-dp.webp" alt="PV DP reflective sign" width="863" height="856">
 <img class="h-danger" src="/assets/labels/b7-danger-battery-explosion.webp" alt="DANGER risk of battery explosion sign" width="899" height="900">
 <img class="h-array" src="/assets/labels/g56-solar-array-located.webp" alt="Solar array located label" width="803" height="318">
 <img class="h-dp" src="/assets/labels/g56-pv-string-dp.webp" alt="Warning PV string disconnection point label" width="900" height="306">
@@ -366,8 +380,8 @@ def page_quote():
 <script>
 const p=new URLSearchParams(location.search).get('kit');if(p){{const s=document.getElementById('k');[...s.options].forEach(o=>{{if(o.value===p)s.value=p}})}}
 function sendQuote(e){{e.preventDefault();const g=i=>document.getElementById(i).value;
-const b=`Name: ${{g('n')}}\\nCompany: ${{g('co')}}\\nEmail: ${{g('em')}}\\nCountry: ${{g('ct')}}\\nKit: ${{document.getElementById('k').selectedOptions[0].text}}\\nQuantity: ${{g('q')}}\\n\\n${{g('m')}}`;
-window.gtag&&gtag('event','generate_lead',{{method:'quote_form'}});
+const src=slSrc();const b=`Name: ${{g('n')}}\\nCompany: ${{g('co')}}\\nEmail: ${{g('em')}}\\nCountry: ${{g('ct')}}\\nKit: ${{document.getElementById('k').selectedOptions[0].text}}\\nQuantity: ${{g('q')}}\\n\\n${{g('m')}}\\n\\n--\\nSource: ${{src}}`;
+slLead('quote_form');
 location.href='mailto:{SITE['email']}?subject='+encodeURIComponent('Quote request – '+(g('co')||g('n')))+'&body='+encodeURIComponent(b);return false}}
 </script>{footer()}'''
     write("/quote.html", head("Get a Factory Quote for Solar Label Kits | Solarlabel", "Request a quote for solar PV, battery or off-grid warning label kits. Proof before print, AS/NZS labelling, from 100 kits, samples in about 2 days.", "/quote.html") + body, "0.8")

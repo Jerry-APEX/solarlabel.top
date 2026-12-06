@@ -28,8 +28,8 @@
 <script>
 const p=new URLSearchParams(location.search).get('kit');if(p){const s=document.getElementById('k');[...s.options].forEach(o=>{if(o.value===p)s.value=p})}
 function sendQuote(e){e.preventDefault();const g=i=>document.getElementById(i).value;
-const b=`Name: ${g('n')}\nCompany: ${g('co')}\nEmail: ${g('em')}\nCountry: ${g('ct')}\nKit: ${document.getElementById('k').selectedOptions[0].text}\nQuantity: ${g('q')}\n\n${g('m')}`;
-window.gtag&&gtag('event','generate_lead',{method:'quote_form'});
+const src=slSrc();const b=`Name: ${g('n')}\nCompany: ${g('co')}\nEmail: ${g('em')}\nCountry: ${g('ct')}\nKit: ${document.getElementById('k').selectedOptions[0].text}\nQuantity: ${g('q')}\n\n${g('m')}\n\n--\nSource: ${src}`;
+slLead('quote_form');
 location.href='mailto:jerry@solarlabel.top?subject='+encodeURIComponent('Quote request – '+(g('co')||g('n')))+'&body='+encodeURIComponent(b);return false}
 </script><footer><div class="wrap"><div class="cols">
 <div><a class="brand" href="/" aria-label="Solarlabel home"><img src="/assets/solarlabel-logo-white.svg" alt="Solarlabel" width="230" height="47"></a>
@@ -40,5 +40,6 @@ location.href='mailto:jerry@solarlabel.top?subject='+encodeURIComponent('Quote r
 <div><h4>Company</h4><a href="/about.html">Factory &amp; quality</a><a href="/faq.html">FAQ</a><a href="/quote.html">Get a quote</a></div>
 </div><div class="legal">© 2026 Solarlabel. Independent manufacturer, not affiliated with Solar Accreditation Australia (SAA), the Clean Energy Regulator or any inverter or battery brand. Kits are designed around the labelling clauses of the AS/NZS standards; the installer remains responsible for compliance on site.</div></div></footer>
 <a class="wa" href="https://wa.me/8619120719547?text=Hi%20Solarlabel%2C%20I%20need%20a%20quote%20for%20solar%20label%20kits." rel="noopener">WhatsApp</a>
-<script>document.querySelectorAll('a[href^="mailto:"],a[href*="wa.me"]').forEach(a=>a.addEventListener('click',()=>{window.gtag&&gtag('event','generate_lead',{method:a.href.startsWith('mailto')?'email':'whatsapp'})}));</script>
+<script>(function(){var q=new URLSearchParams(location.search),k=['gclid','utm_source','utm_medium','utm_campaign','utm_term'],o={};k.forEach(function(x){if(q.get(x))o[x]=q.get(x)});if(Object.keys(o).length){o.landing=location.pathname;try{localStorage.setItem('sl_src',JSON.stringify(o))}catch(e){}}})();function slSrc(){try{var o=JSON.parse(localStorage.getItem('sl_src')||'{}');return Object.keys(o).map(function(k){return k+'='+o[k]}).join(' ')||'direct/organic'}catch(e){return 'unknown'}}function slLead(m){if(!window.gtag)return;gtag('event','generate_lead',{method:m});}
+document.querySelectorAll('a[href^="mailto:"],a[href*="wa.me"]').forEach(a=>a.addEventListener('click',()=>slLead(a.href.startsWith('mailto')?'email':'whatsapp')));</script>
 </body></html>
