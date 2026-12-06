@@ -1,17 +1,18 @@
 # Solarlabel
 
-> Solarlabel is an independent factory in Dongguan, China that makes solar PV, battery (BESS) and off-grid warning label kits for Australian installers, wholesalers and distributors. Kit wording is checked against SAA Labelling Support – Grid-connected Systems v1.2 (1 September 2026). Not affiliated with SAA.
+> Solarlabel is an independent factory in Dongguan, China that makes solar PV, battery (BESS) and off-grid warning label kits for Australian installers, wholesalers and distributors. Kits are designed around the labelling clauses of AS/NZS 5033, AS/NZS 5139, AS/NZS 4777.1 and AS/NZS 3000. Not affiliated with SAA.
 
 Contact: jerry@solarlabel.top · WhatsApp +86 191 2071 9547 · Quote: https://www.solarlabel.top/quote.html
 
 ## Label kits
-- [Grid-connected PV Label Kit](https://www.solarlabel.top/kits/grid-pv-label-kit.html): Everything a rooftop PV install needs: site information, PV DP sign, disconnection point, ceiling-space, switchboard and shutdown labels.
-- [Battery / BESS Label Kit](https://www.solarlabel.top/kits/battery-bess-label-kit.html): ES sign with the correct UN number, DANGER signs at 175 mm+, restricted access, multiple mode inverter, alternative supply and battery shutdown labels.
+- [Grid Label Kit – 56 pcs](https://www.solarlabel.top/kits/grid-pv-label-kit.html): 56 labels per set for a grid-connected rooftop PV install: site information book, PV DP signs, string disconnection point, loads-isolated tags, ceiling-space sign, switchboard and shutdown labels.
+- [Battery Label Kit – 33 pcs](https://www.solarlabel.top/kits/battery-bess-label-kit.html): 33 labels per set for battery storage: DANGER and restricted access signs, PPE signs, electrolyte burns first aid, ES signs, multiple mode IES, arc flash, battery rating and shutdown labels.
 - [Off-grid System Label Kit](https://www.solarlabel.top/kits/off-grid-label-kit.html): Compact kit for stand-alone power systems: DANGER signs, ES sign, D.C. isolator warnings, numbered isolators and an off-grid shutdown procedure.
 - [Custom & OEM kits](https://www.solarlabel.top/custom-label-kits.html): kits made to the buyer's label schedule and brand, from 100 kits.
 
 ## Reference
-- [SAA labelling requirements summary](https://www.solarlabel.top/saa-labelling-requirements.html)
+- [Technical guides (PDF)](https://www.solarlabel.top/technical-guides.html): label location guide and SAA Labelling Support v1.2
+- [Labelling requirements summary (AS/NZS)](https://www.solarlabel.top/saa-labelling-requirements.html)
 - [Where each label goes](https://www.solarlabel.top/installation-guide.html)
 - [Downloads](https://www.solarlabel.top/downloads.html)
 
@@ -22,7 +23,7 @@ Contact: jerry@solarlabel.top · WhatsApp +86 191 2071 9547 · Quote: https://ww
 - [Shutdown procedure labels: why the wording must match your switch labels](https://www.solarlabel.top/learn/shutdown-procedure-label-terminology.html): Every isolator and switch label must use the same name as the shutdown procedure. Mismatched names are a common labelling non-compliance.
 
 ## Key facts
-- Do your kits follow the current SAA labelling guidance?: We check every Australian kit against SAA Labelling Support – Grid-connected Systems v1.2 (1 September 2026) and SIGN13 v1.1 before we send the proof. You approve every label before printing. The installer remains responsible for compliance on site.
+- Which standards are your Australian kits designed around?: Our kits are designed around the labelling clauses of AS/NZS 5033 (PV arrays), AS/NZS 5139 (battery systems), AS/NZS 4777.1 (inverter connection) and AS/NZS 3000 (wiring rules). We also use the public SAA labelling support guide as a reference when preparing proofs. You approve every label before printing; the installer remains responsible for compliance on site.
 - Which UN number goes on the ES sign for lithium batteries?: The ES sign must show the UN number for the primary battery chemistry. For lithium-ion batteries that is UN 3480. The SAA guide shows UN 2794 only as an example (lead-acid, wet filled).
 - What size do the DANGER signs need to be?: SAA guidance states the minimum size of a danger sign is 175 mm × 175 mm. Our standard battery DANGER signs are made at or above that size.
 - Can you match the kit we sell today?: Yes. Send photos, a PDF or your label list. We match wording, sizes, count and packing, correct obvious errors, and send a full proof.

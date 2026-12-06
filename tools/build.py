@@ -57,9 +57,9 @@ def footer():
 <p style="margin-top:14px">Factory-direct solar PV and battery label kits for Australian installers, wholesalers and distributors. Printed, cut and packed in our own factory in Dongguan, China.</p>
 <a href="mailto:{SITE['email']}">{SITE['email']}</a><a href="{WA}" rel="noopener">WhatsApp {SITE['whatsapp_display']}</a></div>
 <div><h4>Label kits</h4>{kits}<a href="/custom-label-kits.html">Custom &amp; OEM kits</a></div>
-<div><h4>Resources</h4><a href="/saa-labelling-requirements.html">SAA labelling requirements</a><a href="/installation-guide.html">Where each label goes</a><a href="/downloads.html">Downloads</a><a href="/learn/">Learn</a></div>
+<div><h4>Resources</h4><a href="/technical-guides.html">Technical guides (PDF)</a><a href="/saa-labelling-requirements.html">Labelling requirements summary</a><a href="/installation-guide.html">Where each label goes</a><a href="/downloads.html">Downloads</a><a href="/learn/">Learn</a></div>
 <div><h4>Company</h4><a href="/about.html">Factory &amp; quality</a><a href="/faq.html">FAQ</a><a href="/quote.html">Get a quote</a></div>
-</div><div class="legal">© {datetime.date.today().year} Solarlabel. Independent manufacturer, not affiliated with Solar Accreditation Australia (SAA), the Clean Energy Regulator or any inverter or battery brand. Product wording is checked against public SAA guidance; the installer remains responsible for compliance on site.</div></div></footer>
+</div><div class="legal">© {datetime.date.today().year} Solarlabel. Independent manufacturer, not affiliated with Solar Accreditation Australia (SAA), the Clean Energy Regulator or any inverter or battery brand. Kits are designed around the labelling clauses of the AS/NZS standards; the installer remains responsible for compliance on site.</div></div></footer>
 <a class="wa" href="{WA}" rel="noopener">WhatsApp</a>
 <script>document.querySelectorAll('a[href^="mailto:"],a[href*="wa.me"]').forEach(a=>a.addEventListener('click',()=>{{window.gtag&&gtag('event','generate_lead',{{method:a.href.startsWith('mailto')?'email':'whatsapp'}})}}));</script>
 </body></html>'''
@@ -124,18 +124,18 @@ def page_home(arts):
     body = f'''{header('/')}
 <section class="hero" style="padding:0"><div class="wrap"><div>
 <span class="eyebrow">Solar label kit factory · Australia</span>
-<h1>Solar PV &amp; battery warning label kits, checked against SAA v1.2</h1>
-<p class="lead">Ready-made grid-connect, battery and off-grid kits, or your own custom kit. We proof every label against current SAA labelling guidance, then print, cut and pack in our own factory.</p>
+<h1>Solar PV &amp; battery warning label kits for Australian installs</h1>
+<p class="lead">Ready-made grid-connect, battery and off-grid kits, or your own custom kit. Designed around the labelling clauses of AS/NZS 5033, AS/NZS 5139, AS/NZS 4777.1 and AS/NZS 3000. Every label is proofed before print, then printed, cut and packed in our own factory.</p>
 <div class="hero-cta"><a class="btn btn-y" href="/quote.html">Get a factory quote</a><a class="btn btn-o" href="/kits/">Browse label kits</a></div>
-<ul class="ticks"><li>Proof before print</li><li>Lithium ES sign: UN 3480</li><li>DANGER signs ≥175 mm</li><li>From 100 kits</li></ul>
+<ul class="ticks"><li>Proof before print</li><li>Grid kit 56 pcs · Battery kit 33 pcs</li><li>DANGER signs ≥175 mm</li><li>From 100 kits</li></ul>
 </div><div class="hero-art">
-<img class="a1" src="/assets/labels/danger-battery-explosion.webp" alt="DANGER risk of battery explosion sign" width="843" height="841">
-<img class="a2" src="/assets/labels/es-sign-un3480.png" alt="ES reflective sign UN 3480" width="500" height="496">
-<img class="a3" src="/assets/labels/warning-pv-string-disconnection-point.webp" alt="Warning PV string disconnection point label" width="657" height="371">
-<img class="a4" src="/assets/labels/pv-dp-sign.png" alt="PV DP reflective sign" width="497" height="497" style="border-radius:50%;background:transparent">
+<img class="a1" src="/assets/labels/b7-danger-battery-explosion.webp" alt="DANGER risk of battery explosion sign" width="899" height="900">
+<img class="a2" src="/assets/labels/b7-es-sign.webp" alt="ES reflective sign" width="881" height="873" style="border-radius:50%;background:transparent">
+<img class="a3" src="/assets/labels/g56-pv-string-dp.webp" alt="Warning PV string disconnection point label" width="900" height="306">
+<img class="a4" src="/assets/labels/g56-pv-dp.webp" alt="PV DP reflective sign" width="863" height="856" style="border-radius:50%;background:transparent">
 </div></div></section>
 <div class="strip"><div class="wrap">
-<div><span class="dot" style="background:var(--green)">v1.2</span><span><b>SAA v1.2 wording</b>Checked at every proof</span></div>
+<div><span class="dot" style="background:var(--green)">AS</span><span><b>AS/NZS labelling</b>5033 · 5139 · 4777.1 · 3000</span></div>
 <div><span class="dot" style="background:var(--navy2)">PDF</span><span><b>Full proof first</b>Approve before printing</span></div>
 <div><span class="dot" style="background:#b88a00">UV</span><span><b>Outdoor materials</b>UV laminate, reflective, engraved</span></div>
 <div><span class="dot" style="background:var(--red)">2d</span><span><b>Samples in ~2 days</b>Bulk in ~7 days</span></div>
@@ -147,12 +147,12 @@ def page_home(arts):
 <span class="eyebrow">Why installers trust our kits</span><h2>Labels fail inspections in small details. We check them before you do.</h2>
 <p class="lead">Most label non-compliances come from wrong wording, wrong size or labels that do not match the shutdown procedure. Every kit goes through the same checks.</p>
 <ul class="checks">
-<li><b>Right UN number on the ES sign.</b> Lithium-ion is UN 3480. The SAA example UN 2794 is lead-acid.</li>
+<li><b>Right UN number on the ES sign.</b> Matched to the battery chemistry: lithium-ion is UN 3480, lead-acid is UN 2794.</li>
 <li><b>Right sizes.</b> DANGER signs ≥175 × 175 mm, PV / ES / EV reflectors Ø ≥100 mm, DP sign letters ≥10 mm.</li>
 <li><b>Consistent terminology.</b> Switch and isolator labels use the exact words in the shutdown procedure.</li>
 <li><b>Spelling checked.</b> No “ISOLATER”, “DE_ENERGIZE” or “OGG GRID” on your installs.</li>
 <li><b>Durable materials.</b> UV-resistant, indelible, engraved options for outdoor locations.</li>
-</ul><a class="btn btn-d" href="/saa-labelling-requirements.html">Read the SAA requirements summary</a></div>
+</ul><a class="btn btn-d" href="/saa-labelling-requirements.html">Read the labelling requirements summary</a></div>
 <img class="ph" src="/assets/img/photo-bess-layout.webp" alt="Battery label kit laid out for inspection" loading="lazy"></div></section>
 <section class="dark"><div class="wrap"><div class="head"><span class="eyebrow" style="color:#86efac">Made in our own factory</span><h2 style="color:#fff">Printing, cutting, engraving and packing under one roof.</h2>
 <p class="lead">No middleman. Approved artwork, material, colour, size and packing stay on file, so every reorder is the same kit.</p></div>
@@ -162,24 +162,27 @@ def page_home(arts):
 <div class="step"><h3>Get a full proof</h3><p>A PDF of every label with size, count and any wording corrections marked.</p></div>
 <div class="step"><h3>Sample kit</h3><p>Check wording, material and adhesive in hand. About 2 days to make.</p></div>
 <div class="step"><h3>Bulk &amp; repeat</h3><p>Production in about 7 days, packed by set, SKU or your brand with barcodes.</p></div></div></div></section>
-<section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">Learn</span><h2>Solar labelling guides, updated regularly</h2><p class="lead">Plain-English answers for installers and wholesalers, based on the current SAA documents.</p></div>
+<section><div class="wrap"><div class="head"><span class="eyebrow">Technical guides · free PDF</span><h2>Learn where every label goes</h2>
+<p class="lead">Two reference documents we share with installers and wholesalers: our area-by-area label location guide and the SAA labelling support guide that summarises the AS/NZS requirements.</p></div>
+{guide_cards()}<p style="margin-top:22px"><a class="btn btn-l" href="/technical-guides.html">All technical guides →</a></p></div></section>
+<section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">Learn</span><h2>Solar labelling guides, updated regularly</h2><p class="lead">Plain-English answers for installers and wholesalers, based on the AS/NZS standards and current industry guidance.</p></div>
 {post_cards(arts, 3)}<p style="margin-top:24px"><a class="btn btn-l" href="/learn/">All guides →</a></p></div></section>
 <section><div class="wrap"><div class="head"><span class="eyebrow">FAQ</span><h2>Quick answers</h2></div>{faq_html(FAQ[:5])}<p><a href="/faq.html">More questions →</a></p></div></section>
 {cta()}{footer()}'''
     extra = faq_ld(FAQ[:5]) + ld({"@context": "https://schema.org", "@type": "WebSite", "name": "Solarlabel", "url": SITE["url"]})
     write("/", head("Solar PV & Battery Warning Label Kits Australia | Solarlabel Factory",
-                    "Factory-direct solar PV, battery (BESS) and off-grid warning label kits for Australia. Checked against SAA Labelling Support v1.2. ES UN 3480, DANGER signs ≥175 mm. Proof before print, from 100 kits.", "/", extra) + body, "1.0")
+                    "Factory-direct solar PV, battery (BESS) and off-grid warning label kits for Australia, designed around AS/NZS 5033, 5139, 4777.1 and 3000 labelling. 56 pcs grid kit, 33 pcs battery kit. Proof before print, from 100 kits.", "/", extra) + body, "1.0")
 
 def page_kits_index():
     c, cl = crumbs([("Home", "/"), ("Label kits", None)])
     body = f'''{header('/kits/')}<section class="page-hero"><div class="wrap">{c}<span class="eyebrow">Label kits</span><h1>Solar &amp; battery label kits</h1>
-<p class="lead">Three generic kits built from production artwork, plus custom kits made to your schedule. All are proofed against current SAA guidance before printing.</p></div></section>
+<p class="lead">Three generic kits built from production artwork, plus custom kits made to your schedule. Each kit is designed around the AS/NZS labelling requirements and proofed before printing.</p></div></section>
 <section><div class="wrap">{kit_cards()}</div></section>
 <section class="alt"><div class="wrap"><div class="head"><h2>Which kit do I need?</h2></div><div class="tblwrap"><table class="tbl">
 <tr><th>System</th><th>Kit</th><th>Key labels</th></tr>
-<tr><td>Grid-connected PV only</td><td><a href="/kits/grid-pv-label-kit.html">Grid PV kit</a></td><td>PV DP sign, PV string disconnection point, loads must be isolated, ceiling-space D.C., multiple supplies, shutdown</td></tr>
-<tr><td>PV + battery (hybrid / backup)</td><td>Grid PV kit + <a href="/kits/battery-bess-label-kit.html">Battery kit</a>, or a combined custom kit</td><td>Adds ES UN 3480, DANGER signs, multiple mode inverter, alternative supply, battery shutdown</td></tr>
-<tr><td>Battery retrofit</td><td><a href="/kits/battery-bess-label-kit.html">Battery / BESS kit</a></td><td>ES sign, DANGER ≥175 mm, restricted access, battery isolator and rating labels</td></tr>
+<tr><td>Grid-connected PV only</td><td><a href="/kits/grid-pv-label-kit.html">Grid label kit (56 pcs)</a></td><td>PV DP sign, PV string disconnection point, loads must be isolated, ceiling-space D.C., multiple supplies, shutdown</td></tr>
+<tr><td>PV + battery (hybrid / backup)</td><td>Grid kit + <a href="/kits/battery-bess-label-kit.html">Battery kit (33 pcs)</a>, or a combined custom kit</td><td>Adds ES signs, DANGER signs, multiple mode IES, alternative supply, battery shutdown</td></tr>
+<tr><td>Battery retrofit</td><td><a href="/kits/battery-bess-label-kit.html">Battery label kit (33 pcs)</a></td><td>ES signs, DANGER signs, restricted access, PPE, electrolyte burns, battery isolator and rating labels</td></tr>
 <tr><td>Off-grid / stand-alone</td><td><a href="/kits/off-grid-label-kit.html">Off-grid kit</a></td><td>DANGER signs, ES sign, D.C. isolator warnings, numbered isolators, off-grid shutdown</td></tr>
 </table></div></div></section>{cta()}{footer()}'''
     write("/kits/", head("Solar PV, Battery & Off-grid Label Kits | Solarlabel", "Compare Solarlabel grid-connected PV, battery/BESS and off-grid warning label kits for Australian installs, or build a custom kit with your brand.", "/kits/", cl) + body, "0.9")
@@ -200,7 +203,7 @@ def page_kit(k):
 
 def page_custom():
     c, cl = crumbs([("Home", "/"), ("Custom & OEM kits", None)])
-    pairs = [("Can you copy our existing kit?", "Yes. Send photos or the PDF. We match it, flag wording or size problems against SAA guidance, and send a proof."),
+    pairs = [("Can you copy our existing kit?", "Yes. Send photos or the PDF. We match it, flag wording or size problems against the AS/NZS requirements, and send a proof."),
              ("Can the kit carry our brand?", "Yes. Logo, product code, barcode, bag label and an installer contact card can all be added."),
              ("What is the minimum order?", "Custom kits start from 100 kits. Sample kits are available first.")]
     body = f'''{header('/custom-label-kits.html')}<section class="page-hero"><div class="wrap">{c}<span class="eyebrow">Custom &amp; OEM</span><h1>Custom solar label kits, made to your schedule</h1>
@@ -218,7 +221,7 @@ def page_custom():
 <ul class="checks"><li>Wrong UN number on the ES sign (lithium-ion = UN 3480)</li><li>DANGER signs smaller than 175 × 175 mm</li><li>Disconnection point text below 10 mm letter height</li><li>Switch names that do not match the shutdown procedure, or names not used by AS/NZS 4777.1</li><li>Spelling: ISOLATER, DE_ENERGIZE, CIRCUCITS, OGG GRID…</li><li>Missing labels for the system type (e.g. multiple mode inverter wording)</li></ul></div>
 <img class="ph" src="/assets/img/photo-packaged-kits.webp" alt="Packed custom solar label kits" loading="lazy"></div></section>
 <section><div class="wrap"><div class="head"><h2>Custom kit FAQ</h2></div>{faq_html(pairs)}</div></section>{cta()}{footer()}'''
-    write("/custom-label-kits.html", head("Custom & OEM Solar Label Kits for Wholesalers | Solarlabel", "Custom solar PV and battery label kits made to your label schedule: your counts, sizes and brand. Artwork checked against SAA v1.2 before printing. From 100 kits.", "/custom-label-kits.html", cl + faq_ld(pairs)) + body, "0.9")
+    write("/custom-label-kits.html", head("Custom & OEM Solar Label Kits for Wholesalers | Solarlabel", "Custom solar PV and battery label kits made to your label schedule: your counts, sizes and brand. Artwork checked against AS/NZS labelling requirements before printing. From 100 kits.", "/custom-label-kits.html", cl + faq_ld(pairs)) + body, "0.9")
 
 REQ = [
     ("PV reflective sign", "Green reflective circle, Ø ≥100 mm, “PV” plus AC / DP / SW", "On or immediately adjacent to the main metering panel and main switchboard", "AS/NZS 5033:2021 cl 5.4"),
@@ -234,12 +237,12 @@ REQ = [
 ]
 
 def page_saa():
-    c, cl = crumbs([("Home", "/"), ("SAA labelling requirements", None)])
+    c, cl = crumbs([("Home", "/"), ("Labelling requirements", None)])
     rows = "".join(f"<tr><td><b>{E(a)}</b></td><td>{E(b)}</td><td>{E(cc)}</td><td>{E(d)}</td></tr>" for a, b, cc, d in REQ)
     pairs = [FAQ[1], FAQ[2], ("What lettering size should labels use?", "SAA guidance notes that sign lettering should be sized with uppercase letters 5 mm high and lowercase 4 mm high per metre of viewing distance, unless otherwise specified."),
              ("Do outdoor labels need to be engraved?", "AS/NZS 4777.1 requires labels installed outdoors to be physically engraved, embossed or etched with durable markings and UV resistant. All labels must be durable, indelible and legible.")]
     body = f'''{header('/saa-labelling-requirements.html')}<section class="page-hero"><div class="wrap">{c}<span class="eyebrow">Compliance guide · Updated {TODAY}</span>
-<h1>SAA solar &amp; battery labelling requirements: a quick summary</h1><p class="lead">The sizes, wording and locations installers ask about most, taken from SAA Labelling Support – Grid-connected Systems v1.2 (1 September 2026) and SIGN13 v1.1.</p></div></section>
+<h1>Solar &amp; battery labelling requirements (AS/NZS): a quick summary</h1><p class="lead">The sizes, wording and locations installers ask about most under AS/NZS 5033, AS/NZS 5139, AS/NZS 4777.1 and AS/NZS 3000, as summarised in SAA Labelling Support – Grid-connected Systems v1.2 (1 September 2026) and SIGN13 v1.1.</p></div></section>
 <section><div class="wrap"><div class="tldr"><b>Key points</b>Reflective PV / ES / EV signs are Ø ≥100 mm. DANGER signs are ≥175 × 175 mm. The ES sign carries the UN number of the battery chemistry (lithium-ion: UN 3480). PV string disconnection point text is ≥10 mm high. Device labels must match the shutdown procedure wording.</div>
 <div class="tblwrap"><table class="tbl"><tr><th>Label</th><th>Requirement</th><th>Location</th><th>Reference</th></tr>{rows}</table></div>
 <p class="note" style="margin-top:18px">This is a summary for planning label kits. Always read the current official documents and the standards. Solarlabel is not affiliated with SAA.</p></div></section>
@@ -250,8 +253,8 @@ def page_saa():
 </div></div></section>
 <section><div class="wrap"><div class="head"><h2>Official documents</h2><p class="lead">Download copies here or open the latest version on the SAA website.</p></div>{docs_html()}</div></section>
 <section class="alt"><div class="wrap"><div class="head"><h2>FAQ</h2></div>{faq_html(pairs)}</div></section>{cta()}{footer()}'''
-    art = ld({"@context": "https://schema.org", "@type": "Article", "headline": "SAA solar & battery labelling requirements: a quick summary", "dateModified": TODAY, "author": {"@type": "Organization", "name": "Solarlabel"}, "publisher": {"@type": "Organization", "name": "Solarlabel"}})
-    write("/saa-labelling-requirements.html", head("SAA Solar & Battery Labelling Requirements (v1.2 Summary) | Solarlabel",
+    art = ld({"@context": "https://schema.org", "@type": "Article", "headline": "Solar & battery labelling requirements (AS/NZS): a quick summary", "dateModified": TODAY, "author": {"@type": "Organization", "name": "Solarlabel"}, "publisher": {"@type": "Organization", "name": "Solarlabel"}})
+    write("/saa-labelling-requirements.html", head("Solar & Battery Labelling Requirements AS/NZS 5033 / 5139 | Solarlabel",
           "Quick summary of SAA Labelling Support v1.2: PV/ES/EV reflective signs Ø100 mm, DANGER signs 175 mm, ES UN 3480 for lithium, disconnection point 10 mm letters, ceiling-space SIGN13 and shutdown procedure rules.",
           "/saa-labelling-requirements.html", cl + faq_ld(pairs) + art) + body, "0.9")
 
@@ -261,8 +264,34 @@ DOCS = [
     ("SAA-Labelling-Checklist-Grid-connected-Systems.pdf", "SAA Labelling Checklist – Grid-connected Systems", "SAA checklist to use alongside the labelling support document.", "https://saaustralia.com.au/wp-content/uploads/2026/02/SAA-Labelling-Checklist-Grid-connected-Systems.pdf"),
     ("10-common-PV-labelling-non-compliances-v1.1.pdf", "10 common PV labelling non-compliances v1.1", "SAA · the PV labelling issues most often found in inspections.", "https://saaustralia.com.au/wp-content/uploads/2026/09/10-common-PV-labelling-non-compliances-v1.1.pdf"),
     ("10-most-common-battery-labelling-non-compliances.pdf", "10 most common battery labelling non-compliances", "SAA · battery labelling issues most often found in inspections.", "https://saaustralia.com.au/wp-content/uploads/2026/02/10-most-common-battery-labelling-non-compliances.pdf"),
-    ("Solarlabel-Label-Location-Guide-EN.pdf", "Solarlabel – Label Location Guide (13 pages)", "Our simple guide showing where each label in a PV + battery kit is installed, by area.", None),
+    ]
+
+FEATURED = [
+    ("Solarlabel-Label-Location-Guide-EN.pdf", "guide", 13, "Australian PV &amp; Battery Label Location Guide", "Solarlabel · English · 13 pages",
+     "Where each label in our grid and battery kits goes, area by area: meter box, main switchboard, inverter and isolators, D.C. cable route and ceiling access, PV string disconnection point, battery and battery room entrance.", None),
+    ("SAA-Labelling-Support-Grid-connected-Systems-v1.2.pdf", "saa", 20, "SAA Labelling Support – Grid-connected Systems v1.2", "Solar Accreditation Australia · 1 Sep 2026 · 20 pages",
+     "Covers the labelling requirements of AS/NZS 3000, AS/NZS 4777.1, AS/NZS 5033 and AS/NZS 5139: sizing, materials, colours, durability and specific labels for the meter panel, switchboards, inverter, PV array, wiring and battery system.",
+     "https://saaustralia.com.au/wp-content/uploads/2026/09/SAA-Labelling-Support-Grid-connected-Systems-v1.2.pdf"),
 ]
+
+def guide_cards():
+    return '<div class="grid g2">' + "".join(f'''<div class="card guide"><a class="gcov" href="/assets/docs/{f}" target="_blank" rel="noopener"><img src="/assets/docs/preview/{k}-01.webp" alt="{t} cover" loading="lazy"></a>
+<div><span class="eyebrow">{m}</span><h3>{t}</h3><p>{d}</p><p class="gbtn"><a class="btn btn-d" href="/assets/docs/{f}" target="_blank" rel="noopener">Read online</a> <a class="btn btn-l" href="/assets/docs/{f}" download>Download PDF</a></p></div></div>''' for f, k, n, t, m, d, u in FEATURED) + '</div>'
+
+def page_guides():
+    c, cl = crumbs([("Home", "/"), ("Technical guides", None)])
+    secs = ""
+    for f, k, n, t, m, d, u in FEATURED:
+        th = "".join(f'<a href="/assets/docs/{f}#page={i}" target="_blank" rel="noopener"><img src="/assets/docs/preview/{k}-{i:02d}.webp" alt="{t} page {i}" loading="lazy"><span>p.{i}</span></a>' for i in range(1, n + 1))
+        src = f' <a class="btn btn-l" href="{u}" rel="noopener">Latest on SAA website</a>' if u else ""
+        secs += f'''<section class="{'alt' if k=='saa' else ''}"><div class="wrap"><div class="head"><span class="eyebrow">{m}</span><h2>{t}</h2><p class="lead">{d}</p>
+<p><a class="btn btn-d" href="/assets/docs/{f}" target="_blank" rel="noopener">Read online</a> <a class="btn btn-l" href="/assets/docs/{f}" download>Download PDF</a>{src}</p></div><div class="pages">{th}</div></div></section>'''
+    body = f'''{header('/technical-guides.html')}<section class="page-hero"><div class="wrap">{c}<span class="eyebrow">Technical guides · Free PDF</span><h1>Solar &amp; battery labelling technical guides</h1>
+<p class="lead">Reference documents for installers, wholesalers and distributors: where each label goes, and what the AS/NZS 5033, 5139, 4777.1 and 3000 labelling clauses ask for. Click any page to open it.</p></div></section>
+{secs}<section><div class="wrap"><div class="head"><h2>More reference documents</h2></div>{docs_html()}
+<p class="note" style="margin-top:18px">The SAA documents are published by Solar Accreditation Australia and shared here for reference; check the SAA website for the latest version. Solarlabel is an independent manufacturer and is not affiliated with SAA.</p></div></section>{cta()}{footer()}'''
+    write("/technical-guides.html", head("Solar & Battery Label Technical Guides (Free PDF) | Solarlabel",
+          "Free PDF technical guides: Australian PV & battery label location guide and SAA Labelling Support v1.2 covering AS/NZS 5033, 5139, 4777.1 and 3000 labelling requirements.", "/technical-guides.html", cl) + body, "0.9")
 
 def docs_html():
     return '<div class="grid g2">' + "".join(f'''<div class="doc"><span class="pdf">PDF</span><div><h3>{E(t)}</h3><p>{E(d)}</p>
@@ -271,19 +300,19 @@ def docs_html():
 def page_downloads():
     c, cl = crumbs([("Home", "/"), ("Downloads", None)])
     body = f'''{header('')}<section class="page-hero"><div class="wrap">{c}<span class="eyebrow">Downloads</span><h1>Labelling documents &amp; certificates</h1>
-<p class="lead">Official SAA reference documents, our installation location guide, and our product and factory documents.</p></div></section>
-<section><div class="wrap"><div class="head"><h2>SAA reference documents &amp; guides</h2></div>{docs_html()}</div></section>
+<p class="lead">Technical guides, SAA reference documents, and our product and factory documents.</p></div></section>
+<section><div class="wrap"><div class="head"><h2>Technical guides</h2></div>{guide_cards()}<div class="head" style="margin-top:36px"><h2>SAA reference documents</h2></div>{docs_html()}</div></section>
 <section class="alt"><div class="wrap"><div class="head"><h2>Material test reports &amp; certificates</h2><p class="lead">Available on request with your quote: UV-resistance / material test reports and adhesive data sheets for the materials in your kit.</p></div>
 <a class="btn btn-d" href="mailto:{SITE['email']}?subject=Request%20material%20test%20reports">Request documents by email</a></div></section>{cta()}{footer()}'''
     write("/downloads.html", head("Solar Labelling Downloads: SAA Documents & Guides | Solarlabel", "Download SAA Labelling Support v1.2, SIGN13 v1.1, labelling checklists, non-compliance guides and the Solarlabel label location guide.", "/downloads.html", cl) + body, "0.7")
 
 AREAS = [
-    ("1. Meter box / main switchboard – outside", ["pv-dp-sign.png", "es-sign-un3480.png"], "PV and ES reflective signs (Ø ≥100 mm) on or immediately adjacent to the main metering panel and main switchboard, readily visible to emergency workers. Add the PV site information / site map sheet here or at the switchboard."),
-    ("2. Main switchboard – inside", ["warning-multiple-supplies.webp", "warning-multiple-mode-inverter.webp", "warning-alternative-supply.webp"], "Multiple supplies warning in a prominent position. Main switch labels: MAIN SWITCH (GRID), MAIN SWITCH (INVERTER), and for batteries MAIN SWITCH (ALTERNATIVE). Multiple mode inverter and alternative supply warnings where backup circuits exist."),
-    ("3. Inverter, isolators &amp; shutdown", ["shutdown-procedure-pv-battery.webp", "battery-system-rating.webp"], "Shutdown procedure adjacent to and visible from the equipment. Isolator labels must use the same names as the procedure. Battery system rating label filled in on site."),
-    ("4. Battery location", ["danger-battery-explosion.webp", "danger-toxic-fumes.webp", "restricted-access.webp"], "DANGER signs at least 175 × 175 mm, plus restricted access / PPE signs as required by the battery installation. BATTERY cable markers every ≤2 m on unenclosed battery cabling."),
-    ("5. Ceiling space &amp; D.C. cables", ["warning-ceiling-space-dc-cables.webp"], "Ceiling / floor space hazardous D.C. voltage sign adjacent to the access point (SIGN13). SOLAR markers along the D.C. conduit."),
-    ("6. PV array – disconnection point", ["warning-pv-string-disconnection-point.webp", "warning-loads-must-be-isolated.webp"], "PV string disconnection point sign within 300 mm of the DP, letters ≥10 mm. Loads-must-be-isolated tag on both + and − cables within 100 mm of the DP."),
+    ("1. Meter box / main switchboard – outside", ["g56-pv-dp.webp", "b7-es-sign.webp", "g56-generating-system.webp"], "PV and ES reflective signs (Ø ≥100 mm) on or immediately adjacent to the main metering panel and main switchboard, readily visible to emergency workers. Add the PV site information book here or at the switchboard."),
+    ("2. Main switchboard – inside", ["g56-multiple-supplies.webp", "b7-multiple-mode-ies.webp", "g56-main-switch-labels.webp"], "Multiple supplies warning in a prominent position. Main switch labels for grid, inverter and, with batteries, alternative supply. Multiple mode IES warning where backup circuits exist."),
+    ("3. Inverter, isolators &amp; shutdown", ["g56-shutdown-energise-inverter.webp", "g56-inverter-isolation.webp", "b7-shutdown-procedure.webp"], "Shutdown procedure adjacent to and visible from the equipment. Isolator labels must use the same names as the procedure."),
+    ("4. Battery location", ["b7-danger-battery-explosion.webp", "b7-danger-toxic-fumes.webp", "b7-restricted-access.webp", "b7-battery-system-rating.webp"], "DANGER signs at least 175 × 175 mm, plus restricted access / PPE signs as required by the battery installation. Battery rating label filled in on site. BATTERY cable markers every ≤2 m on unenclosed battery cabling."),
+    ("5. Ceiling space &amp; D.C. cables", ["g56-ceiling-space-dc.webp", "g56-solar-dc-cable.webp"], "Ceiling / floor space hazardous D.C. voltage sign adjacent to the access point (SIGN13). Solar D.C. cable markers along the route."),
+    ("6. PV array – disconnection point", ["g56-pv-string-dp.webp", "g56-loads-isolated.webp"], "PV string disconnection point sign within 300 mm of the DP, letters ≥10 mm. Loads-must-be-isolated tag on both + and − cables within 100 mm of the DP."),
 ]
 
 def page_install():
@@ -294,16 +323,16 @@ def page_install():
     howto = ld({"@context": "https://schema.org", "@type": "HowTo", "name": "Where to install solar and battery warning labels in Australia",
                 "step": [{"@type": "HowToStep", "name": re.sub('&amp;', '&', t), "text": d} for t, _, d in AREAS]})
     body = f'''{header('/installation-guide.html')}<section class="page-hero"><div class="wrap">{c}<span class="eyebrow">Installation guide</span><h1>Where each solar &amp; battery label goes</h1>
-<p class="lead">A simple, area-by-area guide for installers. Based on SAA Labelling Support v1.2. Download the full 13-page PDF guide below.</p>
+<p class="lead">A simple, area-by-area guide for installers covering our grid and battery label kits. Download the full 13-page PDF guide below.</p>
 <div class="hero-cta"><a class="btn btn-y" href="/assets/docs/Solarlabel-Label-Location-Guide-EN.pdf" download>Download PDF guide</a></div></div></section>
-<section><div class="wrap">{blocks}<p class="note">Requirements depend on the system. Check the current SAA documents and standards for your installation.</p></div></section>{cta()}{footer()}'''
+<section><div class="wrap">{blocks}<p class="note">Requirements depend on the system. Check the AS/NZS standards and current guidance for your installation.</p></div></section>{cta()}{footer()}'''
     write("/installation-guide.html", head("Where to Install Solar & Battery Warning Labels (Australia) | Solarlabel", "Area-by-area guide to solar PV and battery label locations: meter box, switchboard, inverter, battery, ceiling space and PV disconnection point. Free 13-page PDF.", "/installation-guide.html", cl + howto) + body, "0.8")
 
 def page_faq():
     c, cl = crumbs([("Home", "/"), ("FAQ", None)])
     body = f'''{header('/faq.html')}<section class="page-hero"><div class="wrap">{c}<span class="eyebrow">FAQ</span><h1>Frequently asked questions</h1></div></section>
 <section><div class="wrap" style="max-width:860px">{faq_html(FAQ)}</div></section>{cta()}{footer()}'''
-    write("/faq.html", head("Solar Label Kit FAQ: SAA, UN 3480, Sizes, MOQ | Solarlabel", "Answers about Solarlabel kits: SAA v1.2 wording, ES UN 3480 for lithium, DANGER sign size, materials, MOQ, lead time and custom branding.", "/faq.html", cl + faq_ld(FAQ)) + body, "0.7")
+    write("/faq.html", head("Solar Label Kit FAQ: AS/NZS, UN 3480, Sizes, MOQ | Solarlabel", "Answers about Solarlabel kits: AS/NZS labelling, ES UN 3480 for lithium, DANGER sign size, materials, MOQ, lead time and custom branding.", "/faq.html", cl + faq_ld(FAQ)) + body, "0.7")
 
 def page_about():
     c, cl = crumbs([("Home", "/"), ("Factory & quality", None)])
@@ -311,7 +340,7 @@ def page_about():
     body = f'''{header('')}<section class="page-hero"><div class="wrap">{c}<span class="eyebrow">Factory &amp; quality</span><h1>An independent label factory focused on solar</h1>
 <p class="lead">Solarlabel is the solar label line of a printing factory in Dongguan, China. We make PV, battery and off-grid label kits for Australian installers, wholesalers and distributors.</p></div></section>
 <section><div class="wrap"><div class="stats">{stats}</div></div></section>
-<section class="alt"><div class="wrap split"><div><h2>Quality checks on every kit</h2><ul class="checks"><li>Wording checked against current SAA guidance at proof stage</li><li>Size and letter-height check on every label</li><li>Colour checked against approved sample</li><li>Piece count checked per kit before packing</li><li>Approved artwork and spec kept on file for reorders</li></ul></div>
+<section class="alt"><div class="wrap split"><div><h2>Quality checks on every kit</h2><ul class="checks"><li>Wording checked against the AS/NZS labelling requirements at proof stage</li><li>Size and letter-height check on every label</li><li>Colour checked against approved sample</li><li>Piece count checked per kit before packing</li><li>Approved artwork and spec kept on file for reorders</li></ul></div>
 <img class="ph" src="/assets/img/photo-warning-plaque-layout.webp" alt="Solar warning plaques in production" loading="lazy"></div></section>
 <section><div class="wrap split"><img class="ph" src="/assets/img/jerry.jpg" alt="Jerry, Solarlabel sales" style="max-width:360px" loading="lazy"><div><h2>Talk to Jerry</h2><p class="lead">Send your label list or current kit. You get a proof of every label and a tiered factory price.</p>
 <p><a class="btn btn-d" href="mailto:{SITE['email']}">{SITE['email']}</a> <a class="btn btn-l" href="{WA}" rel="noopener">WhatsApp</a></p></div></div></section>{footer()}'''
@@ -322,7 +351,7 @@ def page_quote():
     body = f'''{header('')}<section class="hero" style="padding:0"><div class="wrap" style="align-items:start">
 <div><span class="eyebrow">Factory quote · Reply within 1 business day</span><h1>Get a quote for solar label kits</h1>
 <p class="lead">Tell us the system type and quantity, or attach your current kit by email. We send a PDF proof of every label and tiered factory pricing.</p>
-<ul class="checks" style="color:#e2e8f0"><li>Wording checked against SAA v1.2</li><li>Lithium ES sign with UN 3480, DANGER signs ≥175 mm</li><li>Generic or your brand, from 100 kits</li><li>Samples in about 2 days, bulk in about 7 days</li></ul>
+<ul class="checks" style="color:#e2e8f0"><li>Designed around AS/NZS 5033, 5139, 4777.1 &amp; 3000</li><li>Grid kit 56 pcs · Battery kit 33 pcs</li><li>Generic or your brand, from 100 kits</li><li>Samples in about 2 days, bulk in about 7 days</li></ul>
 <p style="color:#cbd5e1">Prefer chat? <a style="color:var(--yellow)" href="{WA}" rel="noopener">WhatsApp {SITE['whatsapp_display']}</a></p></div>
 <form class="form" id="qf" onsubmit="return sendQuote(event)">
 <h3 style="margin:0">Quote request</h3>
@@ -339,12 +368,12 @@ const b=`Name: ${{g('n')}}\\nCompany: ${{g('co')}}\\nEmail: ${{g('em')}}\\nCount
 window.gtag&&gtag('event','generate_lead',{{method:'quote_form'}});
 location.href='mailto:{SITE['email']}?subject='+encodeURIComponent('Quote request – '+(g('co')||g('n')))+'&body='+encodeURIComponent(b);return false}}
 </script>{footer()}'''
-    write("/quote.html", head("Get a Factory Quote for Solar Label Kits | Solarlabel", "Request a quote for solar PV, battery or off-grid warning label kits. Proof before print, SAA v1.2 wording, from 100 kits, samples in about 2 days.", "/quote.html") + body, "0.8")
+    write("/quote.html", head("Get a Factory Quote for Solar Label Kits | Solarlabel", "Request a quote for solar PV, battery or off-grid warning label kits. Proof before print, AS/NZS labelling, from 100 kits, samples in about 2 days.", "/quote.html") + body, "0.8")
 
 def page_learn(arts):
     c, cl = crumbs([("Home", "/"), ("Learn", None)])
     body = f'''{header('/learn/')}<section class="page-hero"><div class="wrap">{c}<span class="eyebrow">Learn</span><h1>Solar labelling guides</h1>
-<p class="lead">Practical answers about solar and battery labels in Australia, based on the current SAA documents and our production experience.</p></div></section>
+<p class="lead">Practical answers about solar and battery labels in Australia, based on the AS/NZS standards, current industry guidance and our production experience.</p></div></section>
 <section><div class="wrap">{post_cards(arts)}</div></section>{cta()}{footer()}'''
     write("/learn/", head("Solar & Battery Labelling Guides | Solarlabel Learn", "Plain-English guides on Australian solar and battery labelling: SAA v1.2 changes, ES sign UN numbers, disconnection point labels, shutdown procedures and more.", "/learn/", cl) + body, "0.8")
     for a in arts:
@@ -360,7 +389,7 @@ def page_learn(arts):
         body = f'''{header('/learn/')}<section class="page-hero"><div class="wrap">{c2}<span class="eyebrow">{E(a.get('category','Guide'))}</span><h1>{E(a['title'])}</h1>
 <p class="meta">Published {a.get('date')} · Updated {upd} · By Solarlabel</p></div></section>
 <section><div class="wrap layout"><article class="article">{tl}{h}</article>
-<aside class="aside"><div class="card"><h3>Need a label kit?</h3><p>Send your label list. We proof every label against SAA v1.2.</p><p style="margin-top:14px"><a class="btn btn-y" href="/quote.html">Get a quote</a></p></div>
+<aside class="aside"><div class="card"><h3>Need a label kit?</h3><p>Send your label list. We proof every label before printing.</p><p style="margin-top:14px"><a class="btn btn-y" href="/quote.html">Get a quote</a></p></div>
 <div><h4 style="margin:0 0 10px">Related guides</h4><div style="display:flex;flex-direction:column;gap:10px">{rel}</div></div></aside></div></section>{footer()}'''
         write(f"/learn/{a['slug']}.html", head(a.get("seo_title", a["title"] + " | Solarlabel"), a["description"], f"/learn/{a['slug']}.html", cl2 + art + (faq_ld(pairs) if pairs else "")) + body, "0.7", upd)
 
@@ -379,7 +408,7 @@ def seo_files(arts):
     facts = "\n".join(f"- {a}: {b}" for a, b in FAQ)
     open(os.path.join(ROOT, "llms.txt"), "w").write(f"""# Solarlabel
 
-> Solarlabel is an independent factory in Dongguan, China that makes solar PV, battery (BESS) and off-grid warning label kits for Australian installers, wholesalers and distributors. Kit wording is checked against SAA Labelling Support – Grid-connected Systems v1.2 (1 September 2026). Not affiliated with SAA.
+> Solarlabel is an independent factory in Dongguan, China that makes solar PV, battery (BESS) and off-grid warning label kits for Australian installers, wholesalers and distributors. Kits are designed around the labelling clauses of AS/NZS 5033, AS/NZS 5139, AS/NZS 4777.1 and AS/NZS 3000. Not affiliated with SAA.
 
 Contact: {SITE['email']} · WhatsApp {SITE['whatsapp_display']} · Quote: {SITE['url']}/quote.html
 
@@ -388,7 +417,8 @@ Contact: {SITE['email']} · WhatsApp {SITE['whatsapp_display']} · Quote: {SITE[
 - [Custom & OEM kits]({SITE['url']}/custom-label-kits.html): kits made to the buyer's label schedule and brand, from 100 kits.
 
 ## Reference
-- [SAA labelling requirements summary]({SITE['url']}/saa-labelling-requirements.html)
+- [Technical guides (PDF)]({SITE['url']}/technical-guides.html): label location guide and SAA Labelling Support v1.2
+- [Labelling requirements summary (AS/NZS)]({SITE['url']}/saa-labelling-requirements.html)
 - [Where each label goes]({SITE['url']}/installation-guide.html)
 - [Downloads]({SITE['url']}/downloads.html)
 
@@ -403,7 +433,7 @@ def main():
     arts = load_articles()
     page_home(arts); page_kits_index()
     for k in KITS: page_kit(k)
-    page_custom(); page_saa(); page_install(); page_downloads(); page_faq(); page_about(); page_quote(); page_learn(arts); page_404()
+    page_custom(); page_saa(); page_install(); page_guides(); page_downloads(); page_faq(); page_about(); page_quote(); page_learn(arts); page_404()
     seo_files(arts)
     print(f"Built {len(PAGES)} pages, {len(arts)} articles.")
 
