@@ -283,7 +283,7 @@ DOCS = [
     ]
 
 FEATURED = [
-    ("Solarlabel-Label-Location-Guide-EN.pdf", "guide", 13, "Australian PV &amp; Battery Label Location Guide", "Solarlabel · English · 13 pages",
+    ("Solarlabel-Label-Location-Guide-EN.pdf", "guide", 12, "Australian PV &amp; Battery Label Location Guide", "Solarlabel · English · 12 pages",
      "Where each label in our grid and battery kits goes, area by area: meter box, main switchboard, inverter and isolators, D.C. cable route and ceiling access, PV string disconnection point, battery and battery room entrance.", None),
     ("SAA-Labelling-Support-Grid-connected-Systems-v1.2.pdf", "saa", 20, "SAA Labelling Support – Grid-connected Systems v1.2", "Solar Accreditation Australia · 1 Sep 2026 · 20 pages",
      "Covers the labelling requirements of AS/NZS 3000, AS/NZS 4777.1, AS/NZS 5033 and AS/NZS 5139: sizing, materials, colours, durability and specific labels for the meter panel, switchboards, inverter, PV array, wiring and battery system.",
@@ -339,10 +339,10 @@ def page_install():
     howto = ld({"@context": "https://schema.org", "@type": "HowTo", "name": "Where to install solar and battery warning labels in Australia",
                 "step": [{"@type": "HowToStep", "name": re.sub('&amp;', '&', t), "text": d} for t, _, d in AREAS]})
     body = f'''{header('/installation-guide.html')}<section class="page-hero"><div class="wrap">{c}<span class="eyebrow">Installation guide</span><h1>Where each solar &amp; battery label goes</h1>
-<p class="lead">A simple, area-by-area guide for installers covering our grid and battery label kits. Download the full 13-page PDF guide below.</p>
+<p class="lead">A simple, area-by-area guide for installers covering our grid and battery label kits. Download the full 12-page PDF guide below.</p>
 <div class="hero-cta"><a class="btn btn-y" href="/assets/docs/Solarlabel-Label-Location-Guide-EN.pdf" download>Download PDF guide</a></div></div></section>
 <section><div class="wrap">{blocks}<p class="note">Requirements depend on the system. Check the AS/NZS standards and current guidance for your installation.</p></div></section>{cta()}{footer()}'''
-    write("/installation-guide.html", head("Where to Install Solar & Battery Warning Labels (Australia) | Solarlabel", "Area-by-area guide to solar PV and battery label locations: meter box, switchboard, inverter, battery, ceiling space and PV disconnection point. Free 13-page PDF.", "/installation-guide.html", cl + howto) + body, "0.8")
+    write("/installation-guide.html", head("Where to Install Solar & Battery Warning Labels (Australia) | Solarlabel", "Area-by-area guide to solar PV and battery label locations: meter box, switchboard, inverter, battery, ceiling space and PV disconnection point. Free 12-page PDF.", "/installation-guide.html", cl + howto) + body, "0.8")
 
 def page_faq():
     c, cl = crumbs([("Home", "/"), ("FAQ", None)])

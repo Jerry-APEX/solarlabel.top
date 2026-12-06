@@ -18,12 +18,12 @@ SITE = {
     "ads_label_contact": "",   # WhatsApp / email click (secondary conversion)
 }
 
-# Factory facts: taken from the Solarlabel site draft (Nov 2026). Confirm before going live.
+# Factory facts: confirmed by the owner (Dec 2026). Machine count and certificates NOT confirmed - do not add.
 FACTORY = [
     ("20,000", "kits per month capacity"),
-    ("4,000 m²", "factory floor, 57 staff"),
-    ("15 yrs", "printing experience"),
-    ("28", "machines: laser, die-cut, digital"),
+    ("4,000 m²", "factory floor"),
+    ("56", "staff in the factory"),
+    ("15+ yrs", "printing experience"),
 ]
 
 L = "/assets/labels/"

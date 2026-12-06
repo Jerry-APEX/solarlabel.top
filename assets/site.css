@@ -23,8 +23,6 @@ p{margin:0 0 1em}
 .top .wrap{display:flex;align-items:center;gap:26px;height:68px}
 .brand{flex-shrink:0}.brand img{height:46px;width:auto;max-width:none;display:block}@media(max-width:760px){.brand img{height:40px}}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:20px}
-.brand-mark{width:34px;height:34px;border-radius:9px;background:var(--navy);display:grid;place-items:center}
-.brand-mark span{width:16px;height:16px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--yellow)}
 .nav{display:flex;gap:22px;margin-left:auto}
 .nav a{text-decoration:none;color:var(--ink2);font-weight:600;font-size:15px}
 .nav a:hover,.nav a.on{color:var(--ink)}
