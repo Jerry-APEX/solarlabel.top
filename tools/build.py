@@ -38,13 +38,13 @@ def head(title, desc, path, extra="", ogimg="/assets/img/og-cover.jpg", noindex=
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE['url']}{ogimg}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/solarlabel-logo.svg"><link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/solarlabel-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">
 {tags}{ld(ORG)}{extra}</head><body>'''
 
 def header(active):
     links = "".join(f'<a href="{h}"{" class=on" if h == active else ""}>{t}</a>' for h, t in NAV)
     return f'''<header class="top"><div class="wrap">
-<a class="brand" href="/"><span class="brand-mark"><span></span></span>Solarlabel</a>
+<a class="brand" href="/" aria-label="Solarlabel home"><img src="/assets/solarlabel-logo.svg" alt="Solarlabel – PV + BESS label kits" width="230" height="47"></a>
 <nav class="nav" id="nav">{links}</nav>
 <a class="btn btn-y btn-sm" href="/quote.html">Get a quote</a>
 <button class="menu" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="Menu">Menu</button>
@@ -53,7 +53,7 @@ def header(active):
 def footer():
     kits = "".join(f'<a href="/kits/{k["slug"]}.html">{k["name"]}</a>' for k in KITS)
     return f'''<footer><div class="wrap"><div class="cols">
-<div><a class="brand" href="/" style="color:#fff"><span class="brand-mark"><span></span></span>Solarlabel</a>
+<div><a class="brand" href="/" aria-label="Solarlabel home"><img src="/assets/solarlabel-logo-white.svg" alt="Solarlabel" width="230" height="47"></a>
 <p style="margin-top:14px">Factory-direct solar PV and battery label kits for Australian installers, wholesalers and distributors. Printed, cut and packed in our own factory in Dongguan, China.</p>
 <a href="mailto:{SITE['email']}">{SITE['email']}</a><a href="{WA}" rel="noopener">WhatsApp {SITE['whatsapp_display']}</a></div>
 <div><h4>Label kits</h4>{kits}<a href="/custom-label-kits.html">Custom &amp; OEM kits</a></div>
@@ -129,10 +129,12 @@ def page_home(arts):
 <div class="hero-cta"><a class="btn btn-y" href="/quote.html">Get a factory quote</a><a class="btn btn-o" href="/kits/">Browse label kits</a></div>
 <ul class="ticks"><li>Proof before print</li><li>Grid kit 56 pcs · Battery kit 33 pcs</li><li>DANGER signs ≥175 mm</li><li>From 100 kits</li></ul>
 </div><div class="hero-art">
-<img class="a1" src="/assets/labels/b7-danger-battery-explosion.webp" alt="DANGER risk of battery explosion sign" width="899" height="900">
-<img class="a2" src="/assets/labels/b7-es-sign.webp" alt="ES reflective sign" width="881" height="873" style="border-radius:50%;background:transparent">
-<img class="a3" src="/assets/labels/g56-pv-string-dp.webp" alt="Warning PV string disconnection point label" width="900" height="306">
-<img class="a4" src="/assets/labels/g56-pv-dp.webp" alt="PV DP reflective sign" width="863" height="856" style="border-radius:50%;background:transparent">
+<img class="h-site" src="/assets/labels/pv-site-information.webp" alt="PV (Solar) site information sign" width="1201" height="846">
+<img class="h-es" src="/assets/labels/b7-es-sign.webp" alt="ES reflective sign" width="881" height="873">
+<img class="h-pv" src="/assets/labels/g56-pv-dp.webp" alt="PV DP reflective sign" width="863" height="856">
+<img class="h-danger" src="/assets/labels/b7-danger-battery-explosion.webp" alt="DANGER risk of battery explosion sign" width="899" height="900">
+<img class="h-array" src="/assets/labels/g56-solar-array-located.webp" alt="Solar array located label" width="803" height="318">
+<img class="h-dp" src="/assets/labels/g56-pv-string-dp.webp" alt="Warning PV string disconnection point label" width="900" height="306">
 </div></div></section>
 <div class="strip"><div class="wrap">
 <div><span class="dot" style="background:var(--green)">AS</span><span><b>AS/NZS labelling</b>5033 · 5139 · 4777.1 · 3000</span></div>
