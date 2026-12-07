@@ -11,7 +11,7 @@ SITE = {
     # Fill these in when the Google accounts are ready; empty = not rendered.
     "ga4_id": "",            # e.g. "G-XXXXXXX"
     "google_ads_id": "",     # e.g. "AW-123456789"
-    "gsc_verification": "",  # Google Search Console meta token
+    "gsc_verification": "lz97xGKbGTt5EddoJL7EIC6NB9zta8Dd0qC0Ahbo21k",  # Google Search Console meta token
     "bing_verification": "",  # Bing Webmaster Tools meta token
     # Google Ads conversion labels (Ads > Goals > Conversions > tag setup), e.g. "AbC-D_efG-hIjk".
     "ads_label_quote": "",     # quote form submitted (primary conversion)
