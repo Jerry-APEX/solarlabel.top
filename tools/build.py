@@ -41,6 +41,7 @@ def head(title, desc, path, extra="", ogimg="/assets/img/og-cover.jpg", noindex=
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE['url']}{ogimg}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/solarlabel-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/rss+xml" title="Solarlabel Learn" href="{SITE['url']}/learn/feed.xml">
 {tags}{ld(ORG)}{extra}</head><body>'''
 
 def header(active):
