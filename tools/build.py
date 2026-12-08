@@ -21,6 +21,12 @@ ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Solar
        "description": "Independent factory in Dongguan, China making solar PV and battery warning label kits for Australian installers, wholesalers and distributors.",
        "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": SITE["email"], "telephone": "+" + SITE["whatsapp"], "areaServed": ["AU", "NZ"], "availableLanguage": ["English", "Chinese"]}}
 
+def gtm_noscript():
+    gtm = SITE.get("gtm_id", "")
+    if not gtm: return ""
+    return (f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={gtm}" height="0" width="0" '
+            f'style="display:none;visibility:hidden"></iframe></noscript>')
+
 def head(title, desc, path, extra="", ogimg="/assets/img/og-cover.jpg", noindex=False):
     url = SITE["url"] + path
     tags = ""
@@ -28,8 +34,15 @@ def head(title, desc, path, extra="", ogimg="/assets/img/og-cover.jpg", noindex=
         tags += f'<meta name="msvalidate.01" content="{SITE["bing_verification"]}">'
     if SITE["gsc_verification"]:
         tags += f'<meta name="google-site-verification" content="{SITE["gsc_verification"]}">'
+    # Google Tag Manager wins when a container is set: the container already loads GA4,
+    # so adding a second direct gtag config would double-count page views.
+    gtm = SITE.get("gtm_id", "")
     gid = SITE["ga4_id"] or SITE["google_ads_id"]
-    if gid:
+    if gtm:
+        tags += (f'<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{"gtm.start":(new Date()).getTime(),event:"gtm.js"}});'
+                 f'var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!=="dataLayer"?"&l="+l:"";j.async=true;'
+                 f'j.src="https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,"script","dataLayer","{gtm}");</script>')
+    elif gid:
         cfg = "".join(f"gtag('config','{i}');" for i in (SITE["ga4_id"], SITE["google_ads_id"]) if i)
         tags += f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());{cfg}</script>'
     return f'''<!doctype html><html lang="en-AU"><head><meta charset="utf-8">
@@ -42,7 +55,7 @@ def head(title, desc, path, extra="", ogimg="/assets/img/og-cover.jpg", noindex=
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/solarlabel-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" type="application/rss+xml" title="Solarlabel Learn" href="{SITE['url']}/learn/feed.xml">
-{tags}{ld(ORG)}{extra}</head><body>'''
+{tags}{ld(ORG)}{extra}</head><body>{gtm_noscript()}'''
 
 def header(active):
     links = "".join(f'<a href="{h}"{" class=on" if h == active else ""}>{t}</a>' for h, t in NAV)
@@ -56,12 +69,20 @@ def header(active):
 def track_js():
     aw = SITE["google_ads_id"]
     lq, lc = SITE.get("ads_label_quote", ""), SITE.get("ads_label_contact", "")
-    return ("(function(){var q=new URLSearchParams(location.search),k=['gclid','utm_source','utm_medium','utm_campaign','utm_term'],o={};"
-            "k.forEach(function(x){if(q.get(x))o[x]=q.get(x)});if(Object.keys(o).length){o.landing=location.pathname;try{localStorage.setItem('sl_src',JSON.stringify(o))}catch(e){}}})();"
-            "function slSrc(){try{var o=JSON.parse(localStorage.getItem('sl_src')||'{}');return Object.keys(o).map(function(k){return k+'='+o[k]}).join(' ')||'direct/organic'}catch(e){return 'unknown'}}"
-            "function slLead(m){if(!window.gtag)return;gtag('event','generate_lead',{method:m});"
-            + (f"var l=m==='quote_form'?'{lq}':'{lc}';if(l)gtag('event','conversion',{{send_to:'{aw}/'+l}});" if aw else "")
-            + "}")
+    via_gtm = bool(SITE.get("gtm_id"))
+    js = ("(function(){var q=new URLSearchParams(location.search),k=['gclid','utm_source','utm_medium','utm_campaign','utm_term'],o={};"
+          "k.forEach(function(x){if(q.get(x))o[x]=q.get(x)});if(Object.keys(o).length){o.landing=location.pathname;try{localStorage.setItem('sl_src',JSON.stringify(o))}catch(e){}}})();"
+          "function slSrc(){try{var o=JSON.parse(localStorage.getItem('sl_src')||'{}');return Object.keys(o).map(function(k){return k+'='+o[k]}).join(' ')||'direct/organic'}catch(e){return 'unknown'}}\n"
+          "function slLead(m){window.dataLayer=window.dataLayer||[];")
+    if via_gtm:
+        # GTM owns the tags: push one event and let the container route it to GA4 and Ads.
+        js += "window.dataLayer.push({event:'generate_lead',method:m,lead_method:m});"
+    else:
+        js += "if(!window.gtag)return;gtag('event','generate_lead',{method:m});"
+        if aw:
+            js += f"var l=m==='quote_form'?'{lq}':'{lc}';if(l)gtag('event','conversion',{{send_to:'{aw}/'+l}});"
+    js += "}"
+    return js
 
 def footer():
     kits = "".join(f'<a href="/kits/{k["slug"]}.html">{k["name"]}</a>' for k in KITS)

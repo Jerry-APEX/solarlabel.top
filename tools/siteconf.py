@@ -9,7 +9,8 @@ SITE = {
     "contact": "Jerry",
     "tagline": "Solar PV & battery warning label kits for Australia",
     # Fill these in when the Google accounts are ready; empty = not rendered.
-    "ga4_id": "",            # e.g. "G-XXXXXXX"
+    "gtm_id": "GTM-N2FRTP5V",  # Google Tag Manager container
+    "ga4_id": "G-R56TWHTDW8",  # GA4 measurement ID
     "google_ads_id": "",     # e.g. "AW-123456789"
     "gsc_verification": "lz97xGKbGTt5EddoJL7EIC6NB9zta8Dd0qC0Ahbo21k",  # Google Search Console meta token
     "bing_verification": "",  # Bing Webmaster Tools meta token
@@ -24,8 +25,8 @@ SITE = {
     #   Formspree  - formspree.io, create a form, copy the endpoint (free, 50/month)
     #                endpoint: "https://formspree.io/f/XXXXXXXX"    key: leave empty
     #   formsubmit - currently returns HTTP 521 from its own origin; do not use until it recovers
-    "form_endpoint": "",
-    "form_key": "",
+    "form_endpoint": "https://api.web3forms.com/submit",
+    "form_key": "458d3bfb-56c5-461a-9da1-2cfd37f0001f",
 }
 
 # Factory facts: confirmed by the owner (Dec 2026). Machine count and certificates NOT confirmed - do not add.
