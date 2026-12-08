@@ -1,6 +1,7 @@
 ---
 title: PV reflective sign: AC, DP and SW versions explained
-description: The green PV reflective sign is at least 100 mm in diameter and carries AC, DP or SW below the letters PV. Here is which one to use, per AS/NZS 5033:2021 clause 5.4.
+seo_title: PV reflective sign: AC, DP or SW? | Solarlabel
+description: The green PV reflective sign is at least 100 mm across and carries AC, DP or SW below PV. Which version to use, per AS/NZS 5033:2021 clause 5.4.
 summary: Every PV system needs a circular green reflective sign, at least 100 mm in diameter, with "PV" on or immediately adjacent to the main metering panel and main switchboard. Below "PV" it shows AC, DP or SW depending on how the array is isolated.
 category: PV labels
 date: 2026-12-06

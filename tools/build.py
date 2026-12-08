@@ -133,6 +133,18 @@ def post_cards(arts, n=None):
     return '<div class="grid g3">' + "".join(f'''<a class="post" href="/learn/{a['slug']}.html"><span class="meta">{a.get('category','Guide')} · Updated {a.get('updated', a.get('date'))}</span>
 <h3>{E(a['title'])}</h3><p>{E(a['description'])}</p></a>''' for a in arts[:n]) + '</div>'
 
+ARTS = []
+
+def rel_guides(slugs, title="Related guides", lead=""):
+    """Render article cards by slug; silently skips slugs that do not exist."""
+    by = {a["slug"]: a for a in ARTS}
+    picked = [by[s] for s in slugs if s in by]
+    if not picked: return ""
+    head_ = f'<div class="head"><h2>{E(title)}</h2>' + (f'<p class="lead">{E(lead)}</p>' if lead else "") + '</div>'
+    cards = '<div class="grid g3">' + "".join(f'''<a class="post" href="/learn/{a['slug']}.html"><span class="meta">{E(a.get('category','Guide'))}</span>
+<h3>{E(a['title'])}</h3><p>{E(a['description'])}</p></a>''' for a in picked) + '</div>'
+    return f'<section class="alt"><div class="wrap">{head_}{cards}</div></section>'
+
 # ---------------------------------------------------------------- pages
 def page_home(arts):
     stats = "".join(f'<div class="stat"><b>{a}</b><span>{b}</span></div>' for a, b in FACTORY)
@@ -187,8 +199,8 @@ def page_home(arts):
 <section><div class="wrap"><div class="head"><span class="eyebrow">FAQ</span><h2>Quick answers</h2></div>{faq_html(FAQ[:5])}<p><a href="/faq.html">More questions →</a></p></div></section>
 {cta()}{footer()}'''
     extra = faq_ld(FAQ[:5]) + ld({"@context": "https://schema.org", "@type": "WebSite", "name": "Solarlabel", "url": SITE["url"]})
-    write("/", head("Solar PV & Battery Warning Label Kits Australia | Solarlabel Factory",
-                    "Factory-direct solar PV, battery (BESS) and off-grid warning label kits for Australia, designed around AS/NZS 5033, 5139, 4777.1 and 3000 labelling. 56 pcs grid kit, 33 pcs battery kit. Proof before print, from 100 kits.", "/", extra) + body, "1.0")
+    write("/", head("Solar PV & Battery Label Kits Australia | Solarlabel",
+                    "Factory-direct PV, battery and off-grid label kits for Australia, designed around AS/NZS 5033, 5139 and 4777.1. Proof before print, from 100 kits.", "/", extra) + body, "1.0")
 
 def page_kits_index():
     c, cl = crumbs([("Home", "/"), ("Label kits", None)])
@@ -204,6 +216,18 @@ def page_kits_index():
 </table></div></div></section>{cta()}{footer()}'''
     write("/kits/", head("Solar PV, Battery & Off-grid Label Kits | Solarlabel", "Compare Solarlabel grid-connected PV, battery/BESS and off-grid warning label kits for Australian installs, or build a custom kit with your brand.", "/kits/", cl) + body, "0.9")
 
+KIT_GUIDES = {
+    "grid-pv-label-kit": ["pv-reflective-sign-ac-dp-sw", "pv-string-disconnection-point-labels",
+                          "loads-must-be-isolated-label", "ceiling-space-dc-cable-sign-sign13",
+                          "multiple-supplies-warning-label", "main-switch-labels-solar-battery"],
+    "battery-bess-label-kit": ["es-sign-un-number-lithium-battery", "battery-danger-sign-size",
+                               "battery-cable-marking-every-2m", "multiple-supplies-warning-label",
+                               "shutdown-procedure-label-terminology"],
+    "off-grid-label-kit": ["es-sign-un-number-lithium-battery", "battery-danger-sign-size",
+                           "main-switch-labels-solar-battery", "shutdown-procedure-label-terminology",
+                           "ev-reflective-sign-solar"],
+}
+
 def page_kit(k):
     c, cl = crumbs([("Home", "/"), ("Label kits", "/kits/"), (k["name"], None)])
     pts = "".join(f"<li>{E(p)}</li>" for p in k["points"])
@@ -215,6 +239,7 @@ def page_kit(k):
 <p class="muted">{k['example']}</p><p class="note">Counts, sizes and materials are set per order. Brand-free by default, or add your logo, product code and barcode.</p></div></div></section>
 <section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">Label designs</span><h2>Key labels and where they go</h2><p class="lead">Artwork shown from our production files. Final wording is confirmed in your proof.</p></div>{lab_cards(k['labels'])}
 <p style="margin-top:22px"><a href="/installation-guide.html">See the full installation location guide →</a></p></div></section>
+{rel_guides(KIT_GUIDES.get(k['slug'], []), "Related guides for this kit")}
 {cta()}{footer()}'''
     write(f"/kits/{k['slug']}.html", head(k["title"], k["desc"], f"/kits/{k['slug']}.html", cl + prod, k["img"] if k["img"].endswith(".jpg") else "/assets/img/og-cover.jpg") + body, "0.9")
 
@@ -238,7 +263,7 @@ def page_custom():
 <ul class="checks"><li>Wrong UN number on the ES sign (lithium-ion = UN 3480)</li><li>DANGER signs smaller than 175 × 175 mm</li><li>Disconnection point text below 10 mm letter height</li><li>Switch names that do not match the shutdown procedure, or names not used by AS/NZS 4777.1</li><li>Spelling: ISOLATER, DE_ENERGIZE, CIRCUCITS, OGG GRID…</li><li>Missing labels for the system type (e.g. multiple mode inverter wording)</li></ul></div>
 <img class="ph" src="/assets/img/photo-packaged-kits.webp" alt="Packed custom solar label kits" loading="lazy"></div></section>
 <section><div class="wrap"><div class="head"><h2>Custom kit FAQ</h2></div>{faq_html(pairs)}</div></section>{cta()}{footer()}'''
-    write("/custom-label-kits.html", head("Custom & OEM Solar Label Kits for Wholesalers | Solarlabel", "Custom solar PV and battery label kits made to your label schedule: your counts, sizes and brand. Artwork checked against AS/NZS labelling requirements before printing. From 100 kits.", "/custom-label-kits.html", cl + faq_ld(pairs)) + body, "0.9")
+    write("/custom-label-kits.html", head("Custom & OEM Solar Label Kits for Wholesalers | Solarlabel", "Custom solar and battery label kits to your label schedule: your counts, sizes and brand. Artwork checked against AS/NZS labelling. From 100 kits.", "/custom-label-kits.html", cl + faq_ld(pairs)) + body, "0.9")
 
 REQ = [
     ("PV reflective sign", "Green reflective circle, Ø ≥100 mm, “PV” plus AC / DP / SW", "On or immediately adjacent to the main metering panel and main switchboard", "AS/NZS 5033:2021 cl 5.4"),
@@ -271,8 +296,8 @@ def page_saa():
 <section><div class="wrap"><div class="head"><h2>Official documents</h2><p class="lead">Download copies here or open the latest version on the SAA website.</p></div>{docs_html()}</div></section>
 <section class="alt"><div class="wrap"><div class="head"><h2>FAQ</h2></div>{faq_html(pairs)}</div></section>{cta()}{footer()}'''
     art = ld({"@context": "https://schema.org", "@type": "Article", "headline": "Solar & battery labelling requirements (AS/NZS): a quick summary", "dateModified": TODAY, "author": {"@type": "Organization", "name": "Solarlabel"}, "publisher": {"@type": "Organization", "name": "Solarlabel"}})
-    write("/saa-labelling-requirements.html", head("Solar & Battery Labelling Requirements AS/NZS 5033 / 5139 | Solarlabel",
-          "Quick summary of SAA Labelling Support v1.2: PV/ES/EV reflective signs Ø100 mm, DANGER signs 175 mm, ES UN 3480 for lithium, disconnection point 10 mm letters, ceiling-space SIGN13 and shutdown procedure rules.",
+    write("/saa-labelling-requirements.html", head("AS/NZS Solar & Battery Labelling Requirements | Solarlabel",
+          "SAA Labelling Support v1.2 summary: PV/ES/EV signs at Ø100 mm, DANGER signs at 175 mm, ES UN 3480 for lithium, 10 mm letters and SIGN13.",
           "/saa-labelling-requirements.html", cl + faq_ld(pairs) + art) + body, "0.9")
 
 DOCS = [
@@ -307,8 +332,8 @@ def page_guides():
 <p class="lead">Reference documents for installers, wholesalers and distributors: where each label goes, and what the AS/NZS 5033, 5139, 4777.1 and 3000 labelling clauses ask for. Click any page to open it.</p></div></section>
 {secs}<section><div class="wrap"><div class="head"><h2>More reference documents</h2></div>{docs_html()}
 <p class="note" style="margin-top:18px">The SAA documents are published by Solar Accreditation Australia and shared here for reference; check the SAA website for the latest version. Solarlabel is an independent manufacturer and is not affiliated with SAA.</p></div></section>{cta()}{footer()}'''
-    write("/technical-guides.html", head("Solar & Battery Label Technical Guides (Free PDF) | Solarlabel",
-          "Free PDF technical guides: Australian PV & battery label location guide and SAA Labelling Support v1.2 covering AS/NZS 5033, 5139, 4777.1 and 3000 labelling requirements.", "/technical-guides.html", cl) + body, "0.9")
+    write("/technical-guides.html", head("Solar & Battery Label Guides (Free PDF) | Solarlabel",
+          "Free PDF guides: the Australian PV and battery label location guide, plus SAA Labelling Support v1.2 covering AS/NZS 5033, 5139 and 4777.1.", "/technical-guides.html", cl) + body, "0.9")
 
 def docs_html():
     return '<div class="grid g2">' + "".join(f'''<div class="doc"><span class="pdf">PDF</span><div><h3>{E(t)}</h3><p>{E(d)}</p>
@@ -321,7 +346,7 @@ def page_downloads():
 <section><div class="wrap"><div class="head"><h2>Technical guides</h2></div>{guide_cards()}<div class="head" style="margin-top:36px"><h2>SAA reference documents</h2></div>{docs_html()}</div></section>
 <section class="alt"><div class="wrap"><div class="head"><h2>Material test reports &amp; certificates</h2><p class="lead">Available on request with your quote: UV-resistance / material test reports and adhesive data sheets for the materials in your kit.</p></div>
 <a class="btn btn-d" href="mailto:{SITE['email']}?subject=Request%20material%20test%20reports">Request documents by email</a></div></section>{cta()}{footer()}'''
-    write("/downloads.html", head("Solar Labelling Downloads: SAA Documents & Guides | Solarlabel", "Download SAA Labelling Support v1.2, SIGN13 v1.1, labelling checklists, non-compliance guides and the Solarlabel label location guide.", "/downloads.html", cl) + body, "0.7")
+    write("/downloads.html", head("Solar Labelling Downloads: SAA Docs & Guides | Solarlabel", "Download SAA Labelling Support v1.2, SIGN13 v1.1, labelling checklists, non-compliance guides and the Solarlabel label location guide.", "/downloads.html", cl) + body, "0.7")
 
 AREAS = [
     ("1. Meter box / main switchboard – outside", ["g56-pv-dp.webp", "b7-es-sign.webp", "g56-generating-system.webp"], "PV and ES reflective signs (Ø ≥100 mm) on or immediately adjacent to the main metering panel and main switchboard, readily visible to emergency workers. Add the PV site information book here or at the switchboard."),
@@ -343,13 +368,13 @@ def page_install():
 <p class="lead">A simple, area-by-area guide for installers covering our grid and battery label kits. Download the full 12-page PDF guide below.</p>
 <div class="hero-cta"><a class="btn btn-y" href="/assets/docs/Solarlabel-Label-Location-Guide-EN.pdf" download>Download PDF guide</a></div></div></section>
 <section><div class="wrap">{blocks}<p class="note">Requirements depend on the system. Check the AS/NZS standards and current guidance for your installation.</p></div></section>{cta()}{footer()}'''
-    write("/installation-guide.html", head("Where to Install Solar & Battery Warning Labels (Australia) | Solarlabel", "Area-by-area guide to solar PV and battery label locations: meter box, switchboard, inverter, battery, ceiling space and PV disconnection point. Free 12-page PDF.", "/installation-guide.html", cl + howto) + body, "0.8")
+    write("/installation-guide.html", head("Where to Install Solar & Battery Labels (AU) | Solarlabel", "Area-by-area guide to solar and battery label locations: meter box, switchboard, inverter, battery, ceiling space and PV disconnection point. Free PDF.", "/installation-guide.html", cl + howto) + body, "0.8")
 
 def page_faq():
     c, cl = crumbs([("Home", "/"), ("FAQ", None)])
     body = f'''{header('/faq.html')}<section class="page-hero"><div class="wrap">{c}<span class="eyebrow">FAQ</span><h1>Frequently asked questions</h1></div></section>
 <section><div class="wrap" style="max-width:860px">{faq_html(FAQ)}</div></section>{cta()}{footer()}'''
-    write("/faq.html", head("Solar Label Kit FAQ: AS/NZS, UN 3480, Sizes, MOQ | Solarlabel", "Answers about Solarlabel kits: AS/NZS labelling, ES UN 3480 for lithium, DANGER sign size, materials, MOQ, lead time and custom branding.", "/faq.html", cl + faq_ld(FAQ)) + body, "0.7")
+    write("/faq.html", head("Solar Label Kit FAQ: AS/NZS, UN 3480, MOQ | Solarlabel", "Answers about Solarlabel kits: AS/NZS labelling, ES UN 3480 for lithium, DANGER sign size, materials, MOQ, lead time and custom branding.", "/faq.html", cl + faq_ld(FAQ)) + body, "0.7")
 
 def page_about():
     c, cl = crumbs([("Home", "/"), ("Factory & quality", None)])
@@ -360,31 +385,111 @@ def page_about():
 <section class="alt"><div class="wrap split"><div><h2>Quality checks on every kit</h2><ul class="checks"><li>Wording checked against the AS/NZS labelling requirements at proof stage</li><li>Size and letter-height check on every label</li><li>Colour checked against approved sample</li><li>Piece count checked per kit before packing</li><li>Approved artwork and spec kept on file for reorders</li></ul></div>
 <img class="ph" src="/assets/img/photo-warning-plaque-layout.webp" alt="Solar warning plaques in production" loading="lazy"></div></section>
 <section><div class="wrap split"><img class="ph" src="/assets/img/jerry.jpg" alt="Jerry, Solarlabel sales" style="max-width:360px" loading="lazy"><div><h2>Talk to Jerry</h2><p class="lead">Send your label list or current kit. You get a proof of every label and a tiered factory price.</p>
-<p><a class="btn btn-d" href="mailto:{SITE['email']}">{SITE['email']}</a> <a class="btn btn-l" href="{WA}" rel="noopener">WhatsApp</a></p></div></div></section>{footer()}'''
-    write("/about.html", head("About Solarlabel: Solar Label Kit Factory in Dongguan", "Solarlabel prints, cuts, engraves and packs solar PV and battery label kits in its own factory. Quality checks, proof before print, repeat orders to the same spec.", "/about.html", cl) + body, "0.6")
+<p><a class="btn btn-d" href="mailto:{SITE['email']}">{SITE['email']}</a> <a class="btn btn-l" href="{WA}" rel="noopener">WhatsApp</a></p></div></div></section>
+<section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">How a kit is made</span><h2>From your label list to a packed kit</h2><p class="lead">Every kit follows the same five steps, whether it is a standard build or your own artwork.</p></div>
+<div class="grid g3">
+<div class="card"><div class="ico">1</div><h3>Label list and system type</h3><p>You send your current kit, photos or a written list. We confirm which labels the system actually needs: PV only, PV plus battery, or off-grid.</p></div>
+<div class="card"><div class="ico">2</div><h3>Wording and size check</h3><p>Each label is checked against the wording, letter height and sign size in the AS/NZS labelling requirements before anything is printed.</p></div>
+<div class="card"><div class="ico">3</div><h3>Proof you approve</h3><p>You receive a PDF proof showing every label at its real proportions. Nothing goes to print until you approve it.</p></div>
+<div class="card"><div class="ico">4</div><h3>Print, laminate, cut</h3><p>UV-laminated vinyl, reflective film for PV/ES/EV signs, and engraved phenolic plaques where a sticker will not last.</p></div>
+<div class="card"><div class="ico">5</div><h3>Count, pack, dispatch</h3><p>Piece count is verified per kit before packing. Approved artwork and packing are kept on file so reorders match.</p></div>
+<div class="card"><div class="ico">✉️</div><h3>Ask a labelling question</h3><p>Not sure which labels a system needs? Send the inverter and battery model and we will tell you what we would include.</p></div>
+</div></div></section>
+{rel_guides(["how-to-order-custom-solar-label-kit", "solar-battery-label-checklist-australia", "main-switch-labels-solar-battery"], "Start with these guides")}
+{footer()}'''
+    write("/about.html", head("About Solarlabel: Solar Label Kit Factory in Dongguan", "Solarlabel prints, cuts, engraves and packs solar PV and battery label kits in its own factory. Proof before print, repeat orders to the same spec.", "/about.html", cl) + body, "0.6")
+
+QUOTE_JS = """
+(function(){
+  var f=document.getElementById('qf');if(!f)return;
+  var st=document.getElementById('qst'), ep="__EP__";
+  var p=new URLSearchParams(location.search).get('kit');
+  if(p){var s=document.getElementById('k');Array.prototype.forEach.call(s.options,function(o){if(o.value===p)s.value=p});}
+  function v(id){return document.getElementById(id).value;}
+  function kitName(){return document.getElementById('k').selectedOptions[0].text;}
+  var KEY="__KEY__";
+  function payload(){
+    var d={_subject:'Quote request - '+(v('co')||v('n')), _template:'table', _captcha:'false',
+      Name:v('n'), Company:v('co'), Email:v('em'), Country:v('ct'),
+      Kit:kitName(), Quantity:v('q'), Notes:v('m'), Source:slSrc(), Page:location.href};
+    if(KEY)d.access_key=KEY;
+    return d;
+  }
+  function mailBody(d){
+    return 'Name: '+d.Name+'\\nCompany: '+d.Company+'\\nEmail: '+d.Email+'\\nCountry: '+d.Country+
+           '\\nKit: '+d.Kit+'\\nQuantity: '+d.Quantity+'\\n\\n'+d.Notes+'\\n\\n--\\nSource: '+d.Source;
+  }
+  function mailLink(d){
+    return 'mailto:__MAIL__?subject='+encodeURIComponent(d._subject)+'&body='+encodeURIComponent(mailBody(d));
+  }
+  function say(msg,cls){if(!st)return;st.className='qmsg '+(cls||'');st.innerHTML=msg;st.hidden=false;}
+  function reenable(t){var b=f.querySelector('button[type=submit]');b.disabled=false;b.textContent=t;}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=payload();
+    if(!ep){ window.location.href=mailLink(d); slLead('quote_form'); return; }
+    reenable('Sending...');
+    if(st){st.hidden=true;}
+    fetch(ep,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){return r.text().then(function(t){return {ok:r.ok,t:t};});})
+      .then(function(res){
+        var ok=false;
+        try{var j=JSON.parse(res.t);ok=(j.success===true||j.success==='true');}catch(err){ok=res.ok;}
+        if(!ok)throw new Error('not accepted');
+        slLead('quote_form');
+        document.getElementById('qfields').hidden=true;
+        document.getElementById('qdone').hidden=false;
+        if(st){st.hidden=true;}
+        try{document.getElementById('qdone').scrollIntoView({block:'center'});}catch(err){}
+      })
+      .catch(function(){
+        reenable('Send quote request');
+        say('We could not send the form just now. Please <a href="'+mailLink(d)+'">email the same details</a>'+
+            ' or <a href="__WA__" rel="noopener">message us on WhatsApp</a> - both reach the same inbox.','warn');
+      });
+  });
+})();
+"""
 
 def page_quote():
     kits = "".join(f'<option value="{k["slug"]}">{k["name"]}</option>' for k in KITS)
+    ep = SITE.get("form_endpoint", "")
+    js = (QUOTE_JS.replace("__EP__", ep).replace("__KEY__", SITE.get("form_key", ""))
+                .replace("__MAIL__", SITE["email"]).replace("__WA__", WA))
     body = f'''{header('')}<section class="hero" style="padding:0"><div class="wrap" style="align-items:start">
 <div><span class="eyebrow">Factory quote · Reply within 1 business day</span><h1>Get a quote for solar label kits</h1>
 <p class="lead">Tell us the system type and quantity, or attach your current kit by email. We send a PDF proof of every label and tiered factory pricing.</p>
 <ul class="checks" style="color:#e2e8f0"><li>Designed around AS/NZS 5033, 5139, 4777.1 &amp; 3000</li><li>Grid kit 56 pcs · Battery kit 33 pcs</li><li>Generic or your brand, from 100 kits</li><li>Samples in about 2 days, bulk in about 7 days</li></ul>
-<p style="color:#cbd5e1">Prefer chat? <a style="color:var(--yellow)" href="{WA}" rel="noopener">WhatsApp {SITE['whatsapp_display']}</a></p></div>
-<form class="form" id="qf" onsubmit="return sendQuote(event)">
+<p style="color:#cbd5e1">Prefer chat? <a style="color:var(--yellow)" href="{WA}" rel="noopener">WhatsApp {SITE['whatsapp_display']}</a></p>
+<p style="color:#cbd5e1">Or email <a style="color:var(--yellow)" href="mailto:{SITE['email']}">{SITE['email']}</a> with your label list attached.</p></div>
+<form class="form" id="qf">
+<div id="qfields">
 <h3 style="margin:0">Quote request</h3>
-<div class="row"><div><label for="n">Name</label><input id="n" required></div><div><label for="co">Company</label><input id="co"></div></div>
-<div class="row"><div><label for="em">Email</label><input id="em" type="email" required></div><div><label for="ct">Country</label><select id="ct"><option>Australia</option><option>New Zealand</option><option>Other</option></select></div></div>
-<div class="row"><div><label for="k">Kit</label><select id="k">{kits}<option value="custom">Custom / OEM kit</option><option value="mixed">PV + battery combined</option></select></div><div><label for="q">Quantity (kits)</label><input id="q" inputmode="numeric" placeholder="e.g. 500"></div></div>
-<label for="m">Notes</label><textarea id="m" placeholder="Inverter / battery brand, label list, branding…"></textarea>
+<div class="row"><div><label for="n">Name</label><input id="n" name="Name" required autocomplete="name"></div><div><label for="co">Company</label><input id="co" name="Company" autocomplete="organization"></div></div>
+<div class="row"><div><label for="em">Email</label><input id="em" name="Email" type="email" required autocomplete="email"></div><div><label for="ct">Country</label><select id="ct" name="Country"><option>Australia</option><option>New Zealand</option><option>Other</option></select></div></div>
+<div class="row"><div><label for="k">Kit</label><select id="k" name="Kit">{kits}<option value="custom">Custom / OEM kit</option><option value="mixed">PV + battery combined</option></select></div><div><label for="q">Quantity (kits)</label><input id="q" name="Quantity" inputmode="numeric" placeholder="e.g. 500"></div></div>
+<label for="m">Notes</label><textarea id="m" name="Notes" placeholder="Inverter / battery brand, label list, branding…"></textarea>
 <button class="btn btn-y" type="submit">Send quote request</button>
-<small>Opens your email app with the details filled in. Attach kit photos or PDFs there.</small></form></div></section>
-<script>
-const p=new URLSearchParams(location.search).get('kit');if(p){{const s=document.getElementById('k');[...s.options].forEach(o=>{{if(o.value===p)s.value=p}})}}
-function sendQuote(e){{e.preventDefault();const g=i=>document.getElementById(i).value;
-const src=slSrc();const b=`Name: ${{g('n')}}\\nCompany: ${{g('co')}}\\nEmail: ${{g('em')}}\\nCountry: ${{g('ct')}}\\nKit: ${{document.getElementById('k').selectedOptions[0].text}}\\nQuantity: ${{g('q')}}\\n\\n${{g('m')}}\\n\\n--\\nSource: ${{src}}`;
-slLead('quote_form');
-location.href='mailto:{SITE['email']}?subject='+encodeURIComponent('Quote request – '+(g('co')||g('n')))+'&body='+encodeURIComponent(b);return false}}
-</script>{footer()}'''
+<small>Goes straight to our inbox. Need to send photos or a PDF? Email <a href="mailto:{SITE['email']}">{SITE['email']}</a> or use WhatsApp.</small>
+</div>
+<div id="qdone" hidden>
+<h3 style="margin:0">Request sent</h3>
+<p style="margin-top:12px">Thank you — your quote request is with us. We reply within 1 business day with the label list confirmed and a tiered factory price.</p>
+<p>Want to add photos or your current kit PDF? Send them on <a href="{WA}" rel="noopener">WhatsApp {SITE['whatsapp_display']}</a> or <a href="mailto:{SITE['email']}">{SITE['email']}</a> and we will attach them to the same request.</p>
+</div>
+<div id="qst" class="qmsg" hidden></div>
+</form></div></section>
+<script>{js}</script>
+<section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">After you send</span><h2>What happens next</h2></div>
+<div class="grid g3">
+<div class="card"><div class="ico">1</div><h3>Reply within 1 business day</h3><p>We confirm the system type, the label count and the quantity band, and ask for anything missing.</p></div>
+<div class="card"><div class="ico">2</div><h3>PDF proof of every label</h3><p>Each label is shown at its real proportions with the final wording, so you can check before printing.</p></div>
+<div class="card"><div class="ico">3</div><h3>Tiered price and lead time</h3><p>Price per kit at your quantity, plus sample and bulk timing. No obligation until you approve the proof.</p></div>
+</div></div></section>
+<section><div class="wrap" style="max-width:860px"><div class="head"><h2>Before you request a quote</h2></div>
+<p>If you are not sure which labels a system needs, the <a href="/installation-guide.html">label location guide</a> lists every location from the meter box to the ceiling space, and the <a href="/saa-labelling-requirements.html">AS/NZS summary</a> gives the size and wording rules behind each one. For a battery install, check the <a href="/learn/es-sign-un-number-lithium-battery.html">ES sign UN number</a> first: lithium-ion is UN 3480, not the lead-acid example shown in some guides.</p>
+<p>Buying for a wholesaler or an installer group? <a href="/custom-label-kits.html">Custom and OEM kits</a> carry your logo, product code and barcode, from 100 kits, with the same template kept on file for reorders.</p></div></section>
+{footer()}'''
     write("/quote.html", head("Get a Factory Quote for Solar Label Kits | Solarlabel", "Request a quote for solar PV, battery or off-grid warning label kits. Proof before print, AS/NZS labelling, from 100 kits, samples in about 2 days.", "/quote.html") + body, "0.8")
 
 def page_learn(arts):
@@ -447,7 +552,9 @@ Contact: {SITE['email']} · WhatsApp {SITE['whatsapp_display']} · Quote: {SITE[
 """)
 
 def main():
+    global ARTS
     arts = load_articles()
+    ARTS = arts
     page_home(arts); page_kits_index()
     for k in KITS: page_kit(k)
     page_custom(); page_saa(); page_install(); page_guides(); page_downloads(); page_faq(); page_about(); page_quote(); page_learn(arts); page_404()

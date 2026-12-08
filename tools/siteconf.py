@@ -16,6 +16,16 @@ SITE = {
     # Google Ads conversion labels (Ads > Goals > Conversions > tag setup), e.g. "AbC-D_efG-hIjk".
     "ads_label_quote": "",     # quote form submitted (primary conversion)
     "ads_label_contact": "",   # WhatsApp / email click (secondary conversion)
+    # Quote form delivery. The form posts JSON from the browser; no server needed on GitHub Pages.
+    # Both endpoint and key must be set, otherwise the form falls back to opening the
+    # visitor's email app with everything pre-filled (never breaks, never shows an error).
+    #   Web3Forms  - web3forms.com, enter your email, access key arrives by email (free, 250/month)
+    #                endpoint: "https://api.web3forms.com/submit"   key: your access_key
+    #   Formspree  - formspree.io, create a form, copy the endpoint (free, 50/month)
+    #                endpoint: "https://formspree.io/f/XXXXXXXX"    key: leave empty
+    #   formsubmit - currently returns HTTP 521 from its own origin; do not use until it recovers
+    "form_endpoint": "",
+    "form_key": "",
 }
 
 # Factory facts: confirmed by the owner (Dec 2026). Machine count and certificates NOT confirmed - do not add.
@@ -38,7 +48,7 @@ KITS = [
         "img": "/assets/labels/g56-kit-sheet.webp",
         "example": "Standard build: 56 pcs per set (signs, stickers and cable markers). Count, wording and brand adjustable.",
         "title": "Grid-connected Solar PV Label Kit – 56 pcs | Solarlabel",
-        "desc": "56-piece grid-connected PV warning label kit for Australian installs, designed around AS/NZS 5033, AS/NZS 4777.1 and AS/NZS 3000 labelling: PV DP signs, PV string disconnection point, loads must be isolated, ceiling-space D.C. sign, multiple supplies and shutdown labels.",
+        "desc": "56-piece grid-connected PV label kit: PV DP signs, string disconnection point, loads must be isolated, ceiling-space D.C. sign and shutdown labels.",
         "points": ["PV (Solar) site information book with site map and map key", "Reflective green PV DP signs, plus SW / AC stickers", "4 × PV string disconnection point signs", "8 × loads-must-be-isolated cable tags for + and −", "Ceiling-space hazardous D.C. voltage sign", "Multiple supplies, main switch, isolator and shutdown / energise labels"],
         "labels": [
             ("g56-site-information-book.webp", "PV (Solar) Site Information book", "Site map, map key and sticker sheet. Meter box / main switchboard."),
@@ -68,7 +78,7 @@ KITS = [
         "img": "/assets/labels/b7-kit-sheet.webp",
         "example": "Standard build: 33 pcs per set (paper, stickers and signs). Count, wording and brand adjustable.",
         "title": "Battery & BESS Warning Label Kit – 33 pcs | Solarlabel",
-        "desc": "33-piece battery storage label kit for Australian installs, designed around AS/NZS 5139 and AS/NZS 4777.1 labelling: ES signs (UN number to suit chemistry, lithium-ion UN 3480), DANGER signs, restricted access, PPE, electrolyte burns, multiple mode IES and shutdown procedure.",
+        "desc": "33-piece battery label kit: ES signs (UN 3480 for lithium-ion), DANGER signs, restricted access, PPE, multiple mode IES and shutdown labels.",
         "points": ["DANGER – risk of battery explosion and toxic fumes signs", "Restricted access, face shield and protective clothing signs", "2 × ES signs, UN number to suit chemistry (lithium-ion: UN 3480)", "Electrolyte burns first-aid sign", "Multiple mode IES, arc flash and do-not-disconnect warnings", "Battery supply / BESS rating labels and 2 × shutdown procedures"],
         "labels": [
             ("b7-es-sign.webp", "ES sign", "UN number to suit chemistry (lithium-ion: UN 3480)."),
@@ -99,7 +109,7 @@ KITS = [
         "img": "/assets/labels/off-grid-kit-overview.webp",
         "example": "Reference build: 17 designs · 18 pieces per kit.",
         "title": "Off-grid Solar & Battery Label Kit | Solarlabel",
-        "desc": "Off-grid / stand-alone solar and battery label kit: DANGER signs, ES sign, battery and PV D.C. isolator warnings, numbered isolator labels and a 3-step off-grid shutdown procedure. Built to your schedule.",
+        "desc": "Off-grid label kit: DANGER signs, ES sign, PV and battery D.C. isolator warnings, numbered isolators and a 3-step off-grid shutdown procedure.",
         "points": ["DANGER battery explosion + toxic fumes (180 × 180 mm)", "Restricted access sign", "ES sign ×2", "Battery and PV array D.C. isolator warnings", "Numbered isolator labels that match the shutdown steps", "Off-grid shutdown procedure with supplier/contact fields"],
         "labels": [
             ("off-grid-shutdown-procedure.webp", "Off-grid Shutdown Procedure", "Numbered steps match the isolator labels."),

@@ -1,5 +1,6 @@
 ---
 title: Which UN number goes on the ES sign for a lithium battery?
+seo_title: ES sign UN number for lithium: UN 3480 | Solarlabel
 description: The ES reflective sign must show the UN number of the battery chemistry. For lithium-ion it is UN 3480, not the UN 2794 example in the SAA guide.
 summary: For lithium-ion home batteries the ES sign shows UN 3480. The SAA guide's example, UN 2794, is the number for wet lead-acid batteries, so copying it onto a lithium install is a common mistake.
 category: Battery labels

@@ -1,5 +1,6 @@
 ---
 title: What labels does a solar and battery install need in Australia? (Checklist)
+seo_title: Solar & battery label checklist (AU) | Solarlabel
 description: Checklist of the main solar PV and battery labels for Australian installs, with sizes, placement and the AS/NZS clause each one comes from.
 summary: A typical grid-connected PV + battery install needs green reflective PV and ES signs (Ø ≥100 mm) at the meter panel and main switchboard, DANGER signs of at least 175 × 175 mm at the battery, PV string disconnection point labels, BATTERY cable markers every 2 m or less, multiple-supplies warnings and a shutdown procedure whose wording matches every switch label.
 category: Checklists

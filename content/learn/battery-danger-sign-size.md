@@ -1,5 +1,6 @@
 ---
 title: How big must a battery DANGER sign be? (175 × 175 mm minimum)
+seo_title: Battery DANGER sign size: 175 × 175 mm | Solarlabel
 description: Battery DANGER signs must be at least 175 mm × 175 mm. What the signs say, where they go and how to avoid undersized signs in your kit.
 summary: SAA guidance states the minimum size of a danger sign is 175 mm × 175 mm. Battery kits commonly include a "Risk of battery explosion" sign and a "Toxic fumes" sign, fixed at the battery location.
 category: Battery labels

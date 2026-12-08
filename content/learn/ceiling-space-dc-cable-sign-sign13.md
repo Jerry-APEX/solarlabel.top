@@ -1,5 +1,6 @@
 ---
 title: Ceiling-space solar D.C. cable sign (SIGN13): what changed in v1.2
+seo_title: Ceiling-space D.C. sign (SIGN13) v1.2 | Solarlabel
 description: The ceiling-space hazardous D.C. voltage sign goes next to the access point. SAA v1.2 updated the example photo so the yellow warning sits above the text.
 summary: Where PV D.C. cabling runs through an accessible ceiling or floor space, a hazardous D.C. voltage sign goes next to the access point. SAA's September 2026 update replaced the example photo; the yellow warning goes above the information text.
 category: PV labels

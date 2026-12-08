@@ -1,5 +1,6 @@
 ---
 title: Battery cable markers: how often must BATTERY labels be fitted?
+seo_title: Battery cable markers: the 2 m rule | Solarlabel
 description: Battery cables must be marked with coloured BATTERY labels at intervals not exceeding 2 m. How to plan the number of markers per install.
 summary: AS/NZS 5139:2019 clause 7.14 requires battery system cables to carry coloured labels marked "BATTERY" at intervals not exceeding 2 m. Count the cable run length, divide by 2 and round up, then add spares.
 category: Battery labels

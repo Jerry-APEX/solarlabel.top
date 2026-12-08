@@ -17,22 +17,86 @@
 <div><span class="eyebrow">Factory quote · Reply within 1 business day</span><h1>Get a quote for solar label kits</h1>
 <p class="lead">Tell us the system type and quantity, or attach your current kit by email. We send a PDF proof of every label and tiered factory pricing.</p>
 <ul class="checks" style="color:#e2e8f0"><li>Designed around AS/NZS 5033, 5139, 4777.1 &amp; 3000</li><li>Grid kit 56 pcs · Battery kit 33 pcs</li><li>Generic or your brand, from 100 kits</li><li>Samples in about 2 days, bulk in about 7 days</li></ul>
-<p style="color:#cbd5e1">Prefer chat? <a style="color:var(--yellow)" href="https://wa.me/8619120719547?text=Hi%20Solarlabel%2C%20I%20need%20a%20quote%20for%20solar%20label%20kits." rel="noopener">WhatsApp +86 191 2071 9547</a></p></div>
-<form class="form" id="qf" onsubmit="return sendQuote(event)">
+<p style="color:#cbd5e1">Prefer chat? <a style="color:var(--yellow)" href="https://wa.me/8619120719547?text=Hi%20Solarlabel%2C%20I%20need%20a%20quote%20for%20solar%20label%20kits." rel="noopener">WhatsApp +86 191 2071 9547</a></p>
+<p style="color:#cbd5e1">Or email <a style="color:var(--yellow)" href="mailto:jerry@solarlabel.top">jerry@solarlabel.top</a> with your label list attached.</p></div>
+<form class="form" id="qf">
+<div id="qfields">
 <h3 style="margin:0">Quote request</h3>
-<div class="row"><div><label for="n">Name</label><input id="n" required></div><div><label for="co">Company</label><input id="co"></div></div>
-<div class="row"><div><label for="em">Email</label><input id="em" type="email" required></div><div><label for="ct">Country</label><select id="ct"><option>Australia</option><option>New Zealand</option><option>Other</option></select></div></div>
-<div class="row"><div><label for="k">Kit</label><select id="k"><option value="grid-pv-label-kit">Grid Label Kit – 56 pcs</option><option value="battery-bess-label-kit">Battery Label Kit – 33 pcs</option><option value="off-grid-label-kit">Off-grid System Label Kit</option><option value="custom">Custom / OEM kit</option><option value="mixed">PV + battery combined</option></select></div><div><label for="q">Quantity (kits)</label><input id="q" inputmode="numeric" placeholder="e.g. 500"></div></div>
-<label for="m">Notes</label><textarea id="m" placeholder="Inverter / battery brand, label list, branding…"></textarea>
+<div class="row"><div><label for="n">Name</label><input id="n" name="Name" required autocomplete="name"></div><div><label for="co">Company</label><input id="co" name="Company" autocomplete="organization"></div></div>
+<div class="row"><div><label for="em">Email</label><input id="em" name="Email" type="email" required autocomplete="email"></div><div><label for="ct">Country</label><select id="ct" name="Country"><option>Australia</option><option>New Zealand</option><option>Other</option></select></div></div>
+<div class="row"><div><label for="k">Kit</label><select id="k" name="Kit"><option value="grid-pv-label-kit">Grid Label Kit – 56 pcs</option><option value="battery-bess-label-kit">Battery Label Kit – 33 pcs</option><option value="off-grid-label-kit">Off-grid System Label Kit</option><option value="custom">Custom / OEM kit</option><option value="mixed">PV + battery combined</option></select></div><div><label for="q">Quantity (kits)</label><input id="q" name="Quantity" inputmode="numeric" placeholder="e.g. 500"></div></div>
+<label for="m">Notes</label><textarea id="m" name="Notes" placeholder="Inverter / battery brand, label list, branding…"></textarea>
 <button class="btn btn-y" type="submit">Send quote request</button>
-<small>Opens your email app with the details filled in. Attach kit photos or PDFs there.</small></form></div></section>
+<small>Goes straight to our inbox. Need to send photos or a PDF? Email <a href="mailto:jerry@solarlabel.top">jerry@solarlabel.top</a> or use WhatsApp.</small>
+</div>
+<div id="qdone" hidden>
+<h3 style="margin:0">Request sent</h3>
+<p style="margin-top:12px">Thank you — your quote request is with us. We reply within 1 business day with the label list confirmed and a tiered factory price.</p>
+<p>Want to add photos or your current kit PDF? Send them on <a href="https://wa.me/8619120719547?text=Hi%20Solarlabel%2C%20I%20need%20a%20quote%20for%20solar%20label%20kits." rel="noopener">WhatsApp +86 191 2071 9547</a> or <a href="mailto:jerry@solarlabel.top">jerry@solarlabel.top</a> and we will attach them to the same request.</p>
+</div>
+<div id="qst" class="qmsg" hidden></div>
+</form></div></section>
 <script>
-const p=new URLSearchParams(location.search).get('kit');if(p){const s=document.getElementById('k');[...s.options].forEach(o=>{if(o.value===p)s.value=p})}
-function sendQuote(e){e.preventDefault();const g=i=>document.getElementById(i).value;
-const src=slSrc();const b=`Name: ${g('n')}\nCompany: ${g('co')}\nEmail: ${g('em')}\nCountry: ${g('ct')}\nKit: ${document.getElementById('k').selectedOptions[0].text}\nQuantity: ${g('q')}\n\n${g('m')}\n\n--\nSource: ${src}`;
-slLead('quote_form');
-location.href='mailto:jerry@solarlabel.top?subject='+encodeURIComponent('Quote request – '+(g('co')||g('n')))+'&body='+encodeURIComponent(b);return false}
-</script><footer><div class="wrap"><div class="cols">
+(function(){
+  var f=document.getElementById('qf');if(!f)return;
+  var st=document.getElementById('qst'), ep="";
+  var p=new URLSearchParams(location.search).get('kit');
+  if(p){var s=document.getElementById('k');Array.prototype.forEach.call(s.options,function(o){if(o.value===p)s.value=p});}
+  function v(id){return document.getElementById(id).value;}
+  function kitName(){return document.getElementById('k').selectedOptions[0].text;}
+  var KEY="";
+  function payload(){
+    var d={_subject:'Quote request - '+(v('co')||v('n')), _template:'table', _captcha:'false',
+      Name:v('n'), Company:v('co'), Email:v('em'), Country:v('ct'),
+      Kit:kitName(), Quantity:v('q'), Notes:v('m'), Source:slSrc(), Page:location.href};
+    if(KEY)d.access_key=KEY;
+    return d;
+  }
+  function mailBody(d){
+    return 'Name: '+d.Name+'\nCompany: '+d.Company+'\nEmail: '+d.Email+'\nCountry: '+d.Country+
+           '\nKit: '+d.Kit+'\nQuantity: '+d.Quantity+'\n\n'+d.Notes+'\n\n--\nSource: '+d.Source;
+  }
+  function mailLink(d){
+    return 'mailto:jerry@solarlabel.top?subject='+encodeURIComponent(d._subject)+'&body='+encodeURIComponent(mailBody(d));
+  }
+  function say(msg,cls){if(!st)return;st.className='qmsg '+(cls||'');st.innerHTML=msg;st.hidden=false;}
+  function reenable(t){var b=f.querySelector('button[type=submit]');b.disabled=false;b.textContent=t;}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=payload();
+    if(!ep){ window.location.href=mailLink(d); slLead('quote_form'); return; }
+    reenable('Sending...');
+    if(st){st.hidden=true;}
+    fetch(ep,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){return r.text().then(function(t){return {ok:r.ok,t:t};});})
+      .then(function(res){
+        var ok=false;
+        try{var j=JSON.parse(res.t);ok=(j.success===true||j.success==='true');}catch(err){ok=res.ok;}
+        if(!ok)throw new Error('not accepted');
+        slLead('quote_form');
+        document.getElementById('qfields').hidden=true;
+        document.getElementById('qdone').hidden=false;
+        if(st){st.hidden=true;}
+        try{document.getElementById('qdone').scrollIntoView({block:'center'});}catch(err){}
+      })
+      .catch(function(){
+        reenable('Send quote request');
+        say('We could not send the form just now. Please <a href="'+mailLink(d)+'">email the same details</a>'+
+            ' or <a href="https://wa.me/8619120719547?text=Hi%20Solarlabel%2C%20I%20need%20a%20quote%20for%20solar%20label%20kits." rel="noopener">message us on WhatsApp</a> - both reach the same inbox.','warn');
+      });
+  });
+})();
+</script>
+<section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">After you send</span><h2>What happens next</h2></div>
+<div class="grid g3">
+<div class="card"><div class="ico">1</div><h3>Reply within 1 business day</h3><p>We confirm the system type, the label count and the quantity band, and ask for anything missing.</p></div>
+<div class="card"><div class="ico">2</div><h3>PDF proof of every label</h3><p>Each label is shown at its real proportions with the final wording, so you can check before printing.</p></div>
+<div class="card"><div class="ico">3</div><h3>Tiered price and lead time</h3><p>Price per kit at your quantity, plus sample and bulk timing. No obligation until you approve the proof.</p></div>
+</div></div></section>
+<section><div class="wrap" style="max-width:860px"><div class="head"><h2>Before you request a quote</h2></div>
+<p>If you are not sure which labels a system needs, the <a href="/installation-guide.html">label location guide</a> lists every location from the meter box to the ceiling space, and the <a href="/saa-labelling-requirements.html">AS/NZS summary</a> gives the size and wording rules behind each one. For a battery install, check the <a href="/learn/es-sign-un-number-lithium-battery.html">ES sign UN number</a> first: lithium-ion is UN 3480, not the lead-acid example shown in some guides.</p>
+<p>Buying for a wholesaler or an installer group? <a href="/custom-label-kits.html">Custom and OEM kits</a> carry your logo, product code and barcode, from 100 kits, with the same template kept on file for reorders.</p></div></section>
+<footer><div class="wrap"><div class="cols">
 <div><a class="brand" href="/" aria-label="Solarlabel home"><img src="/assets/solarlabel-logo-white.svg" alt="Solarlabel" width="230" height="47"></a>
 <p style="margin-top:14px">Factory-direct solar PV and battery label kits for Australian installers, wholesalers and distributors. Printed, cut and packed in our own factory in Dongguan, China.</p>
 <a href="mailto:jerry@solarlabel.top">jerry@solarlabel.top</a><a href="https://wa.me/8619120719547?text=Hi%20Solarlabel%2C%20I%20need%20a%20quote%20for%20solar%20label%20kits." rel="noopener">WhatsApp +86 191 2071 9547</a></div>

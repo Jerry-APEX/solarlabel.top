@@ -1,6 +1,7 @@
 ---
 title: Loads must be isolated label: exact wording and 100 mm rule
-description: At a PV string disconnection point, a tag reading WARNING: LOADS MUST BE ISOLATED AND CIRCUIT MUST BE TESTED FOR THE ABSENCE OF CURRENT BEFORE UNPLUGGING goes on both + and − cables within 100 mm.
+seo_title: Loads must be isolated label: 100 mm rule | Solarlabel
+description: At a PV disconnection point the tag LOADS MUST BE ISOLATED AND CIRCUIT MUST BE TESTED FOR THE ABSENCE OF CURRENT goes on both cables within 100 mm.
 summary: AS/NZS 5033:2021 clause 5.5.2.2 requires the "loads must be isolated" sign on both the positive and the negative cable, within 100 mm of the PV string disconnection point.
 category: PV labels
 date: 2026-12-06

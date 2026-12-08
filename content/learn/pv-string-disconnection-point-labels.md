@@ -1,5 +1,6 @@
 ---
 title: PV string disconnection point labels: sizes, wording and placement
+seo_title: PV string disconnection point labels | Solarlabel
 description: Two labels are needed at a PV disconnection point - one within 100 mm on both cables and one within 300 mm on the module or structure, with 10 mm letters.
 summary: At each PV string disconnection point, fit the "loads must be isolated" tag on both + and − cables within 100 mm, and a "PV string disconnection point" sign within 300 mm with letters at least 10 mm high.
 category: PV labels

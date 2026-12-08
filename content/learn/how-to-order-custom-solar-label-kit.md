@@ -1,5 +1,6 @@
 ---
 title: How to order a custom solar label kit from a factory
+seo_title: How to order a custom solar label kit | Solarlabel
 description: Step-by-step process for wholesalers and installers ordering a custom or own-brand solar PV and battery label kit: label list, proof, sample and bulk.
 summary: Send your current kit, label list or photos; we check wording and sizes against the AS/NZS labelling clauses, send a full PDF proof, make a sample kit, then run the bulk order. Custom kits start from 100 kits.
 category: Ordering

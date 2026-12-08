@@ -1,6 +1,7 @@
 ---
 title: Multiple supplies warning label: wording and placement
-description: The multiple supplies sign must read WARNING, MULTIPLE SUPPLIES and ISOLATE ALL SUPPLIES BEFORE WORKING ON THIS SWITCHBOARD, in a prominent position on the switchboard (AS/NZS 4777.1:2024 clause 6.3).
+seo_title: Multiple supplies warning label: wording | Solarlabel
+description: The multiple supplies sign must read WARNING, MULTIPLE SUPPLIES and ISOLATE ALL SUPPLIES BEFORE WORKING ON THIS SWITCHBOARD (AS/NZS 4777.1 cl 6.3).
 summary: On the switchboard to which an inverter energy system is directly connected, fit a sign containing "WARNING", "MULTIPLE SUPPLIES" and "ISOLATE ALL SUPPLIES BEFORE WORKING ON THIS SWITCHBOARD" in a prominent position visible to anyone operating the switchboard.
 category: Switchboard labels
 date: 2026-12-06

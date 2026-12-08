@@ -1,5 +1,6 @@
 ---
 title: Shutdown procedure labels: why the wording must match your switch labels
+seo_title: Shutdown procedure labels: match names | Solarlabel
 description: Every isolator and switch label must use the same name as the shutdown procedure. Mismatched names are a common labelling non-compliance.
 summary: The shutdown procedure must sit next to the equipment, and every switch or isolator it mentions must carry a label with exactly the same name. "MAIN SWITCH (INVERTER SUPPLY)" in the procedure and "MAIN SWITCH (INVERTER)" on the switch do not match.
 category: Shutdown procedures

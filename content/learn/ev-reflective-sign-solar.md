@@ -1,6 +1,7 @@
 ---
 title: EV reflective sign: when you need one (AS/NZS 4777.1:2024)
-description: Sites with EVs or EV supply equipment capable of reverse power transfer need a green reflective EV sign, at least 100 mm in diameter, at the meter box and main switchboard.
+seo_title: EV reflective sign: when it is required | Solarlabel
+description: Sites with EV supply equipment that can export need a green reflective EV sign, at least 100 mm across, at the meter box and main switchboard.
 summary: AS/NZS 4777.1:2024 clause 6.11.2 requires a circular green reflector sign at least 100 mm in diameter with the letters "EV" on or immediately adjacent to the meter box and main switchboard where EVs or EV supply equipment can do reverse power transfer.
 category: PV labels
 date: 2026-12-06
