@@ -11,12 +11,12 @@ SITE = {
     # Fill these in when the Google accounts are ready; empty = not rendered.
     "gtm_id": "GTM-N2FRTP5V",  # Google Tag Manager container
     "ga4_id": "G-R56TWHTDW8",  # GA4 measurement ID
-    "google_ads_id": "",     # e.g. "AW-123456789"
+    "google_ads_id": "AW-18622914066",  # Google Ads conversion ID (customer 936-528-6645)
     "gsc_verification": "lz97xGKbGTt5EddoJL7EIC6NB9zta8Dd0qC0Ahbo21k",  # Google Search Console meta token
     "bing_verification": "",  # Bing Webmaster Tools meta token
     # Google Ads conversion labels (Ads > Goals > Conversions > tag setup), e.g. "AbC-D_efG-hIjk".
-    "ads_label_quote": "",     # quote form submitted (primary conversion)
-    "ads_label_contact": "",   # WhatsApp / email click (secondary conversion)
+    "ads_label_quote": "WPpfCK7X2cgdEJK8jLBF",    # Quote form submitted (primary conversion)
+    "ads_label_contact": "IkmuCLHX2cgdEJK8jLBF",  # WhatsApp / email click (secondary conversion)
     # Quote form delivery. The form posts JSON from the browser; no server needed on GitHub Pages.
     # Both endpoint and key must be set, otherwise the form falls back to opening the
     # visitor's email app with everything pre-filled (never breaks, never shows an error).

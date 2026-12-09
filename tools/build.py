@@ -42,6 +42,13 @@ def head(title, desc, path, extra="", ogimg="/assets/img/og-cover.jpg", noindex=
         tags += (f'<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{"gtm.start":(new Date()).getTime(),event:"gtm.js"}});'
                  f'var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!=="dataLayer"?"&l="+l:"";j.async=true;'
                  f'j.src="https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,"script","dataLayer","{gtm}");</script>')
+        # The GTM container already sends GA4 page views, so only the Ads ID is configured here.
+        # Without this the AW- conversion events have nothing to send to.
+        aw = SITE["google_ads_id"]
+        if aw:
+            tags += (f'<script async src="https://www.googletagmanager.com/gtag/js?id={aw}"></script>'
+                     f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}'
+                     f'gtag("js",new Date());gtag("config","{aw}");</script>')
     elif gid:
         cfg = "".join(f"gtag('config','{i}');" for i in (SITE["ga4_id"], SITE["google_ads_id"]) if i)
         tags += f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());{cfg}</script>'
@@ -75,12 +82,17 @@ def track_js():
           "function slSrc(){try{var o=JSON.parse(localStorage.getItem('sl_src')||'{}');return Object.keys(o).map(function(k){return k+'='+o[k]}).join(' ')||'direct/organic'}catch(e){return 'unknown'}}\n"
           "function slLead(m){window.dataLayer=window.dataLayer||[];")
     if via_gtm:
-        # GTM owns the tags: push one event and let the container route it to GA4 and Ads.
+        # GTM owns the GA4 tags: push one event and let the container route it to GA4.
         js += "window.dataLayer.push({event:'generate_lead',method:m,lead_method:m});"
     else:
         js += "if(!window.gtag)return;gtag('event','generate_lead',{method:m});"
-        if aw:
-            js += f"var l=m==='quote_form'?'{lq}':'{lc}';if(l)gtag('event','conversion',{{send_to:'{aw}/'+l}});"
+    # Ads conversion goes out over gtag in both modes: when GTM is present the head also
+    # loads the AW- tag, and the container holds no Ads conversion tag of its own.
+    # Guarded: an ad blocker can leave window.gtag undefined, and a thrown error here would
+    # skip the caller's success state and let the visitor submit the quote form twice.
+    if aw:
+        js += (f"try{{if(window.gtag){{var l=m==='quote_form'?'{lq}':'{lc}';"
+               f"if(l)window.gtag('event','conversion',{{send_to:'{aw}/'+l}});}}}}catch(e){{}}")
     js += "}"
     return js
 
