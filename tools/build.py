@@ -202,10 +202,20 @@ def page_home(arts):
 <div><span class="dot" style="background:#b88a00">UV</span><span><b>Outdoor materials</b>UV laminate, reflective, engraved</span></div>
 <div><span class="dot" style="background:var(--red)">2d</span><span><b>Samples in ~2 days</b>Bulk in ~7 days</span></div>
 </div></div>
-<section><div class="wrap"><div class="head"><span class="eyebrow">Generic kits</span><h2>Start from a proven kit. Adjust anything.</h2>
+<section><div class="wrap"><div class="head"><span class="eyebrow">Find your kit in one step</span><h2>What are you labelling?</h2>
+<p class="lead">Pick the system type. Each path opens the matching kit, and the quote form is pre-filled for you.</p></div>
+<div class="grid g3 pick">
+<div class="card"><div class="ico">☀️</div><h3>Grid-connected PV</h3><p>Rooftop solar with an inverter and no battery. The 56-piece grid kit covers the meter box, switchboard, inverter, D.C. cable route and string disconnection points.</p>
+<p><a class="btn btn-y" href="/quote.html?kit=grid-pv-label-kit">Quote grid kit</a> <a href="/kits/grid-pv-label-kit.html">View kit →</a></p></div>
+<div class="card"><div class="ico">🔋</div><h3>Battery or PV + battery</h3><p>Home battery retrofits and hybrid installs. The 33-piece battery kit adds ES signs with the correct UN number, DANGER signs and battery shutdown labels.</p>
+<p><a class="btn btn-y" href="/quote.html?kit=mixed">Quote PV + battery</a> <a href="/kits/battery-bess-label-kit.html">View kit →</a></p></div>
+<div class="card"><div class="ico">🏷️</div><h3>Wholesaler or installer group</h3><p>Your own kit for the inverters and batteries you sell: your label counts, wording, logo and barcode. Send your current kit and we proof every label.</p>
+<p><a class="btn btn-y" href="/quote.html?kit=custom">Send your label list</a> <a href="/custom-label-kits.html">Custom kits →</a></p></div>
+</div></div></section>
+<section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">Generic kits</span><h2>Start from a proven kit. Adjust anything.</h2>
 <p class="lead">Our standard kits are built from real production artwork for Australian installs. Use them as-is, or change counts, sizes and wording for your market.</p></div>
 {kit_cards()}</div></section>
-<section class="alt"><div class="wrap split"><div>
+<section><div class="wrap split"><div>
 <span class="eyebrow">Why installers trust our kits</span><h2>Labels fail inspections in small details. We check them before you do.</h2>
 <p class="lead">Most label non-compliances come from wrong wording, wrong size or labels that do not match the shutdown procedure. Every kit goes through the same checks.</p>
 <ul class="checks">
@@ -250,12 +260,13 @@ def page_kits_index():
     write("/kits/", head("Solar PV, Battery & Off-grid Label Kits | Solarlabel", "Compare Solarlabel grid-connected PV, battery/BESS and off-grid warning label kits for Australian installs, or build a custom kit with your brand.", "/kits/", cl) + body, "0.9")
 
 KIT_GUIDES = {
-    "grid-pv-label-kit": ["pv-reflective-sign-ac-dp-sw", "pv-string-disconnection-point-labels",
+    "grid-pv-label-kit": ["solar-site-information-sign", "pv-reflective-sign-ac-dp-sw", "pv-string-disconnection-point-labels",
                           "loads-must-be-isolated-label", "ceiling-space-dc-cable-sign-sign13",
-                          "multiple-supplies-warning-label", "main-switch-labels-solar-battery"],
+                          "multiple-supplies-warning-label", "main-switch-labels-solar-battery",
+                          "solar-label-material-reflective-vinyl-engraved"],
     "battery-bess-label-kit": ["es-sign-un-number-lithium-battery", "battery-danger-sign-size",
                                "battery-cable-marking-every-2m", "multiple-supplies-warning-label",
-                               "shutdown-procedure-label-terminology"],
+                               "shutdown-procedure-label-terminology", "how-long-do-outdoor-solar-labels-last"],
     "off-grid-label-kit": ["es-sign-un-number-lithium-battery", "battery-danger-sign-size",
                            "main-switch-labels-solar-battery", "shutdown-procedure-label-terminology",
                            "ev-reflective-sign-solar"],
