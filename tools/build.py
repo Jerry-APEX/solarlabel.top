@@ -231,14 +231,14 @@ def page_kits_index():
 KIT_GUIDES = {
     "grid-pv-label-kit": ["solar-site-information-sign", "pv-reflective-sign-ac-dp-sw", "pv-string-disconnection-point-labels",
                           "loads-must-be-isolated-label", "ceiling-space-dc-cable-sign-sign13",
-                          "multiple-supplies-warning-label", "main-switch-labels-solar-battery",
+                          "solar-battery-labelling-differences-by-australian-state", "main-switch-labels-solar-battery",
                           "solar-label-material-reflective-vinyl-engraved"],
-    "battery-bess-label-kit": ["es-sign-un-number-lithium-battery", "battery-danger-sign-size",
-                               "battery-cable-marking-every-2m", "multiple-supplies-warning-label",
-                               "shutdown-procedure-label-terminology", "how-long-do-outdoor-solar-labels-last"],
+    "battery-bess-label-kit": ["cer-battery-labelling-photo-requirements-2026", "australia-cheaper-home-batteries-program-2027-label-stock",
+                               "es-sign-un-number-lithium-battery", "battery-danger-sign-size",
+                               "battery-cable-marking-every-2m", "shutdown-procedure-label-terminology"],
     "off-grid-label-kit": ["es-sign-un-number-lithium-battery", "battery-danger-sign-size",
-                           "main-switch-labels-solar-battery", "shutdown-procedure-label-terminology",
-                           "ev-reflective-sign-solar"],
+                           "solar-battery-labelling-differences-by-australian-state",
+                           "main-switch-labels-solar-battery", "shutdown-procedure-label-terminology"],
 }
 
 def page_kit(k):
@@ -572,19 +572,31 @@ def page_quote():
     write("/quote.html", head("Get a Factory Quote for Solar Label Kits | Solarlabel", "Request a quote for solar PV, battery or off-grid warning label kits. Proof before print, AS/NZS labelling, from 100 kits, samples in about 2 days.", "/quote.html") + body, "0.8")
 
 def page_learn(arts):
-    c, cl = crumbs([("Home", "/"), ("Learn", None)])
-    body = f'''{header('/learn/')}<section class="page-hero"><div class="wrap">{c}<span class="eyebrow">Learn</span><h1>Solar labelling guides</h1>
-<p class="lead">Practical answers about solar and battery labels in Australia, based on the AS/NZS standards, current industry guidance and our production experience.</p></div></section>
-<section><div class="wrap">{post_cards(arts)}</div></section>{cta()}{footer()}'''
-    write("/learn/", head("Solar & Battery Labelling Guides | Solarlabel Learn", "Plain-English guides on Australian solar and battery labelling: SAA v1.2 changes, ES sign UN numbers, disconnection point labels, shutdown procedures and more.", "/learn/", cl) + body, "0.8")
+    c, cl = crumbs([("Home", "/"), ("Learn & Industry News", None)])
+    cats = []
+    for a in arts:
+        cat = a.get('category', 'Guide')
+        if cat not in cats:
+            cats.append(cat)
+    pills = '<button type="button" class="cat-pill on" data-cat="">All (' + str(len(arts)) + ')</button>' + "".join(
+        f'<button type="button" class="cat-pill" data-cat="{E(cat)}">{E(cat)}</button>' for cat in cats
+    )
+    cards = '<div class="grid g3" id="learn-grid">' + "".join(
+        f'''<a class="post" data-cat="{E(a.get('category','Guide'))}" href="/learn/{a['slug']}.html"><span class="cat">{E(a.get('category','Guide'))}</span>
+<h3>{E(a['title'])}</h3><p>{E(a['description'])}</p></a>''' for a in arts
+    ) + '</div>'
+    filter_js = '''<script>(()=>{const bs=document.querySelectorAll('.cat-pill'),ps=document.querySelectorAll('#learn-grid .post');bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.toggle('on',x===b));const c=b.dataset.cat;ps.forEach(p=>{p.hidden=!!(c&&p.dataset.cat!==c);});});})()</script>'''
+    body = f'''{header('/learn/')}<section class="page-hero"><div class="wrap">{c}<span class="eyebrow">Learn &amp; industry updates</span><h1>Solar &amp; battery labelling guides &amp; news</h1>
+<p class="lead">Practical guides and Australian industry updates on AS/NZS 5033, 5139, 4777.1 and 3000 labelling, CER battery photo checks, rebate timelines and wholesale OEM ordering.</p></div></section>
+<section><div class="wrap"><div class="cat-bar" role="group" aria-label="Filter articles by topic">{pills}</div>{cards}</div></section>{filter_js}{cta()}{footer()}'''
+    write("/learn/", head("Solar & Battery Labelling Guides & Industry News | Solarlabel", "Australian solar and battery labelling guides and 2026–2027 industry updates: CER battery photo checks, Cheaper Home Batteries changes, state differences and OEM specs.", "/learn/", cl) + body, "0.8")
     for a in arts:
         h, pairs, heads = convert(a["body"])
         c2, cl2 = crumbs([("Home", "/"), ("Learn", "/learn/"), (a["title"], None)])
         upd = a.get("updated", a.get("date"))
-        # Prefer guides from the same kit or category over unrelated recent posts.
         slug = a['slug']
         kit = {'PV labels': 'grid-pv-label-kit', 'Battery labels': 'battery-bess-label-kit',
-               'Ordering': 'custom'}.get(a.get('category'), '')
+               'Industry news': 'battery-bess-label-kit', 'Ordering': 'custom'}.get(a.get('category'), '')
         if slug == 'solar-battery-label-checklist-australia':
             kit = 'mixed'
         prompt = {'grid-pv-label-kit': ('Need a PV label kit?', 'Check the 56-piece set against your array layout and cable tag count.'),
@@ -595,14 +607,17 @@ def page_learn(arts):
         others = sorted((o for o in arts if o['slug'] != slug), key=lambda o: (
             o['category'] != a['category'], o['slug'] not in related))[:3]
         rel = "".join(f'<a class="post" href="/learn/{o["slug"]}.html"><h3 style="font-size:16px;margin:0">{E(o["title"])}</h3></a>' for o in others)
-        art = ld({"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["description"], "datePublished": a.get("date"), "dateModified": upd,
+        art = ld({"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["description"],
+                  "inLanguage": "en-AU", "articleSection": a.get("category", "Guide"),
+                  "image": SITE["url"] + "/assets/img/og-cover.jpg",
+                  "datePublished": a.get("date"), "dateModified": upd,
                   "author": {"@type": "Organization", "name": "Solarlabel"}, "publisher": {"@type": "Organization", "name": "Solarlabel", "logo": {"@type": "ImageObject", "url": SITE["url"] + "/assets/solarlabel-logo.svg"}},
                   "mainEntityOfPage": SITE["url"] + f"/learn/{a['slug']}.html"})
         tl = f'<div class="tldr"><b>Short answer</b>{E(a["summary"])}</div>' if a.get("summary") else ""
         body = f'''{header('/learn/', kit)}<section class="page-hero"><div class="wrap">{c2}<span class="eyebrow">{E(a.get('category','Guide'))}</span><h1>{E(a['title'])}</h1>
 <p class="meta">Published {a.get('date')} · Updated {upd} · By Solarlabel</p></div></section>
 <section><div class="wrap layout"><article class="article">{tl}{h}</article>
-<aside class="aside"><div class="card"><h3>{prompt[0]}</h3><p>{prompt[1]}</p><p style="margin-top:14px"><a class="btn btn-y" href="{quote_url(kit)}">Get a quote</a></p></div>
+<aside class="aside"><div class="card"><h3>{prompt[0]}</h3><p>{prompt[1]}</p><p style="margin-top:14px;display:flex;flex-direction:column;gap:8px"><a class="btn trade-btn" href="{quote_url(kit)}">Get trade pricing</a><a class="btn btn-y" href="{quote_url(kit, 'sample')}">Request a sample</a></p></div>
 <div><h4 style="margin:0 0 10px">Related guides</h4><div style="display:flex;flex-direction:column;gap:10px">{rel}</div></div></aside></div></section>{footer(kit)}'''
         write(f"/learn/{a['slug']}.html", head(a.get("seo_title", a["title"] + " | Solarlabel"), a["description"], f"/learn/{a['slug']}.html", cl2 + art + (faq_ld(pairs) if pairs else "")) + body, "0.7", upd)
 
@@ -635,7 +650,16 @@ Contact: {SITE['email']} · WhatsApp {SITE['whatsapp_display']} · Quote: {SITE[
 - [Where each label goes]({SITE['url']}/installation-guide.html)
 - [Downloads]({SITE['url']}/downloads.html)
 
-## Guides
+## Factory & production capabilities
+- Location: Dongguan, China (4,000 m² facility, 56 staff, 15+ years printing experience, 20,000 kits/month capacity)
+- In-house processes: UV-laminated outdoor vinyl, green reflective film (PV / ES / EV signs), CNC-engraved rigid Traffolyte/acrylic plaques, 3M 468MP adhesive backing, piece-counted zip bagging and export carton packing
+- Lead times & tiers: Free PDF proof within 1 business day; sample / trial packs (<100 kits) in ~2 days; custom & private-label OEM from 100 kits with volume tiers at 100, 300, 500 and 1,000+ kits (bulk ready in ~7 days after proof approval)
+
+## 2026–2027 Australian industry context
+- CER battery labelling photo checks: from 1 March 2026, accredited installers must submit photo evidence of solar battery labelling for every solar battery installed under the SRES (per SAA & CER guidance)
+- Cheaper Home Batteries Program: DCCEEW announced proposed 2027 STC factor adjustments on 11 December 2026 (stepping down from 1 Jan, 1 Mar and 1 Apr 2027), increasing Q1 2027 demand for battery and hybrid label kit inventory
+
+## Guides & industry news
 {learn}
 
 ## Key facts

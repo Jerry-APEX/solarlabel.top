@@ -16,7 +16,20 @@ Contact: jerry@solarlabel.top · WhatsApp +86 191 2071 9547 · Quote: https://ww
 - [Where each label goes](https://www.solarlabel.top/installation-guide.html)
 - [Downloads](https://www.solarlabel.top/downloads.html)
 
-## Guides
+## Factory & production capabilities
+- Location: Dongguan, China (4,000 m² facility, 56 staff, 15+ years printing experience, 20,000 kits/month capacity)
+- In-house processes: UV-laminated outdoor vinyl, green reflective film (PV / ES / EV signs), CNC-engraved rigid Traffolyte/acrylic plaques, 3M 468MP adhesive backing, piece-counted zip bagging and export carton packing
+- Lead times & tiers: Free PDF proof within 1 business day; sample / trial packs (<100 kits) in ~2 days; custom & private-label OEM from 100 kits with volume tiers at 100, 300, 500 and 1,000+ kits (bulk ready in ~7 days after proof approval)
+
+## 2026–2027 Australian industry context
+- CER battery labelling photo checks: from 1 March 2026, accredited installers must submit photo evidence of solar battery labelling for every solar battery installed under the SRES (per SAA & CER guidance)
+- Cheaper Home Batteries Program: DCCEEW announced proposed 2027 STC factor adjustments on 11 December 2026 (stepping down from 1 Jan, 1 Mar and 1 Apr 2027), increasing Q1 2027 demand for battery and hybrid label kit inventory
+
+## Guides & industry news
+- [Cheaper Home Batteries Program 2027 Changes: Planning Solar & Battery Label Stock for Q1 Demand](https://www.solarlabel.top/learn/australia-cheaper-home-batteries-program-2027-label-stock.html): Australia's Cheaper Home Batteries Program adjusts STC factors from Jan, March and April 2027. See the official schedule and how wholesalers can plan BESS label stock.
+- [CER Solar Battery Labelling Photo Requirements (From March 2026): What Installers Need to Check](https://www.solarlabel.top/learn/cer-battery-labelling-photo-requirements-2026.html): From 1 March 2026, accredited installers must submit photo evidence of solar battery labelling under the SRES. Review the key label locations and checks before inspection.
+- [Australian State & Territory Differences in Solar and Battery Labelling (NSW, VIC, QLD, WA, SA)](https://www.solarlabel.top/learn/solar-battery-labelling-differences-by-australian-state.html): Australian solar and battery labels follow AS/NZS 5033, 5139, 4777.1 and 3000 nationwide, but local DNSP and site setups affect what goes in your kit. Here is what to check.
+- [Wholesale & Private-Label Solar Label Kits for Australian Distributors: Specs, Packing & Lead Times](https://www.solarlabel.top/learn/wholesale-private-label-solar-label-kits-buyers-guide.html): Buying solar PV and battery warning label kits directly from the factory? Compare materials, CNC engraving, kit bagging, MOQ tiers and sample lead times for Australia.
 - [Solar main switch labels: grid, inverter or battery backup?](https://www.solarlabel.top/learn/main-switch-labels-solar-battery.html): Compare six solar and battery switchboard labels used in Australia. Check grid, inverter and backup wording against your shutdown procedure.
 - [How long do outdoor solar labels last? UV, heat and lamination](https://www.solarlabel.top/learn/how-long-do-outdoor-solar-labels-last.html): Outdoor solar labels must last the service life of the system. What fades them, what the AS/NZS 5033 UV test asks for, and how lamination and engraving help.
 - [Reflective vs printed vinyl vs engraved: which solar label material where](https://www.solarlabel.top/learn/solar-label-material-reflective-vinyl-engraved.html): Which material each solar label needs: reflective film for PV, ES and EV signs, UV-laminated vinyl indoors, engraved for outdoor AS/NZS 4777.1 labels.

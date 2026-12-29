@@ -309,5 +309,9 @@ section{padding:var(--section) 0}.text-link,.chat-link{color:var(--navy2);font-w
 .thumbs{margin-top:var(--xs);flex-wrap:wrap}
 .thumbs button{width:68px;height:52px;overflow:hidden;padding:3px}
 .thumbs button img{border-radius:2px}
+.cat-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--l)}
+.cat-pill{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;min-height:40px;transition:.14s}
+.cat-pill:hover{border-color:var(--blue);background:var(--tint)}
+.cat-pill.on{background:var(--blue);border-color:var(--blue);color:#fff}
 @media(max-width:1100px){.real-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.real-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.real-grid-4,.real-grid-3{grid-template-columns:minmax(0,1fr);gap:var(--m)}.thumbs button{width:56px;height:44px}}
