@@ -229,13 +229,13 @@ def page_kits_index():
     write("/kits/", head("Solar PV, Battery & Off-grid Label Kits | Solarlabel", "Compare Solarlabel grid-connected PV, battery/BESS and off-grid warning label kits for Australian installs, or build a custom kit with your brand.", "/kits/", cl) + body, "0.9")
 
 KIT_GUIDES = {
-    "grid-pv-label-kit": ["solar-site-information-sign", "pv-reflective-sign-ac-dp-sw", "pv-string-disconnection-point-labels",
-                          "loads-must-be-isolated-label", "ceiling-space-dc-cable-sign-sign13",
-                          "solar-battery-labelling-differences-by-australian-state", "main-switch-labels-solar-battery",
+    "grid-pv-label-kit": ["solar-site-information-sign", "pv-reflective-sign-ac-dp-sw", "commercial-three-phase-solar-bess-label-kits-australia",
+                          "solar-battery-labelling-differences-by-australian-state", "ceiling-space-dc-cable-sign-sign13",
+                          "pv-string-disconnection-point-labels", "main-switch-labels-solar-battery",
                           "solar-label-material-reflective-vinyl-engraved"],
     "battery-bess-label-kit": ["cer-battery-labelling-photo-requirements-2026", "australia-cheaper-home-batteries-program-2027-label-stock",
-                               "es-sign-un-number-lithium-battery", "battery-danger-sign-size",
-                               "battery-cable-marking-every-2m", "shutdown-procedure-label-terminology"],
+                               "sigenergy-sigenstor-battery-label-kit-australia", "tesla-powerwall-3-label-kit-checklist-australia",
+                               "sungrow-goodwe-hybrid-solar-battery-label-kits", "es-sign-un-number-lithium-battery"],
     "off-grid-label-kit": ["es-sign-un-number-lithium-battery", "battery-danger-sign-size",
                            "solar-battery-labelling-differences-by-australian-state",
                            "main-switch-labels-solar-battery", "shutdown-procedure-label-terminology"],
@@ -658,6 +658,7 @@ Contact: {SITE['email']} · WhatsApp {SITE['whatsapp_display']} · Quote: {SITE[
 ## 2026–2027 Australian industry context
 - CER battery labelling photo checks: from 1 March 2026, accredited installers must submit photo evidence of solar battery labelling for every solar battery installed under the SRES (per SAA & CER guidance)
 - Cheaper Home Batteries Program: DCCEEW announced proposed 2027 STC factor adjustments on 11 December 2026 (stepping down from 1 Jan, 1 Mar and 1 Apr 2027), increasing Q1 2027 demand for battery and hybrid label kit inventory
+- Common Australian configurations supported (independent third-party label manufacturer, not affiliated with inverter/battery brands): residential single-phase & commercial three-phase PV/BESS, hybrid PV + battery packs (including checklists for Sigenergy SigenStor, Tesla Powerwall 3, Sungrow and GoodWe setups), and state-tailored wholesale SKUs across NSW, VIC, QLD, WA, SA, TAS, ACT and NT
 
 ## Guides & industry news
 {learn}
