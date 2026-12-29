@@ -138,7 +138,7 @@ FAQ = [
     ("What materials do you offer?",
      "Printed self-adhesive vinyl with UV-resistant lamination, reflective film for PV/ES/EV signs, and engraved 1.5 mm phenolic plaques for outdoor locations. Ask for the material matching each location."),
     ("What is the minimum order and lead time?",
-     "Custom kits start from 100 kits. Sample kits are usually ready in about 2 days and bulk orders in about 7 days after proof approval, depending on quantity."),
+     "Sample and trial packs (<100 kits) are available first so your team can check wording, materials and adhesive in hand — usually ready in about 2 days. Custom and private-label production starts from 100 kits, with tiered factory price breaks at 100, 300, 500 and 1,000+ kits, and bulk orders ready in about 7 days after proof approval."),
     ("Are you affiliated with Solar Accreditation Australia?",
      "No. Solarlabel is an independent manufacturer. We reference SAA's public documents so buyers can check the requirements themselves."),
 ]

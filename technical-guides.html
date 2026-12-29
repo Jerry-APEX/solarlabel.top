@@ -36,5 +36,8 @@
 <a class="wa" href="https://wa.me/8619120719547?text=Hi%20Solarlabel%2C%20I%20need%20a%20quote%20for%20solar%20label%20kits." rel="noopener">WhatsApp</a>
 <script>(function(){var q=new URLSearchParams(location.search),k=['gclid','utm_source','utm_medium','utm_campaign','utm_term'],o={};k.forEach(function(x){if(q.get(x))o[x]=q.get(x)});if(Object.keys(o).length){o.landing=location.pathname;try{localStorage.setItem('sl_src',JSON.stringify(o))}catch(e){}}})();function slSrc(){try{var o=JSON.parse(localStorage.getItem('sl_src')||'{}');return Object.keys(o).map(function(k){return k+'='+o[k]}).join(' ')||'direct/organic'}catch(e){return 'unknown'}}
 function slLead(m){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',method:m,lead_method:m});try{if(window.gtag){var l=m==='quote_form'?'WPpfCK7X2cgdEJK8jLBF':'IkmuCLHX2cgdEJK8jLBF';if(l)window.gtag('event','conversion',{send_to:'AW-18622914066/'+l});}}catch(e){}}
-document.querySelectorAll('a[href^="mailto:"],a[href*="wa.me"]').forEach(a=>a.addEventListener('click',()=>slLead(a.href.startsWith('mailto')?'email':'whatsapp')));</script>
+document.addEventListener('click',function(e){
+  const a=e.target.closest('a[href^="mailto:"],a[href^="https://wa.me/"]');
+  if(a)slLead(a.href.startsWith('mailto:')?'email':'whatsapp');
+});</script>
 </body></html>

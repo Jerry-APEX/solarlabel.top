@@ -1,18 +1,20 @@
 ---
-title: Main switch labels for solar and battery: naming that matches the shutdown procedure
-seo_title: Main switch labels for solar and battery | Solarlabel
-description: The six standard main switch and isolator names for a solar or battery install, where each label goes, and the mismatches that fail inspection.
-summary: A solar or battery install needs the standard switch names — MAIN SWITCH (GRID), MAIN SWITCH (INVERTER), MAIN SWITCH (ALTERNATIVE), MAIN SWITCH (INDEPENDENT), MAIN ISOLATOR (GRID) and ISOLATOR (GRID INPUT) — and every switch label must use exactly the same wording as the shutdown procedure.
+title: Solar main switch labels: grid, inverter or battery backup?
+seo_title: Solar Main Switch Labels: Grid vs Inverter | Solarlabel
+description: Compare six solar and battery switchboard labels used in Australia. Check grid, inverter and backup wording against your shutdown procedure.
+summary: MAIN SWITCH (GRID) identifies the grid supply at the main switchboard when the inverter connects there. MAIN SWITCH (INVERTER) identifies the supplementary supply. For an alternative supply, check MAIN SWITCH (ALTERNATIVE). The right label depends on the device, not just the presence of a battery.
 category: Switchboard labels
 date: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-23
 ---
 
-## The rule in one line
+## Which label goes on which device?
 
-AS/NZS 4777.1:2024 clause 6.3 lists the signs and switch labels for the switchboard an inverter energy system connects to, and AS/NZS 5033:2021 clause 5.7 requires that **all labelling of devices is consistent with the terminology used in the shutdown procedure**. The wording is fixed — you are not free to invent your own switch names.
+Compare the switchboard schedule with the approved shutdown procedure before ordering labels. A grid switch and an inverter switch can sit side by side. They identify different supplies, even if they share the same enclosure. A distribution board may have a grid isolator rather than a grid main switch.
 
-## The six standard names
+The table below is a selection guide, not a packing list. You may only need some of these labels. Check the design with the installer, particularly when adding backup circuits to an existing switchboard.
+
+For the source wording, see [SAA Labelling Support v1.2, pages 8–11](/assets/docs/SAA-Labelling-Support-Grid-connected-Systems-v1.2.pdf#page=8). For a visual reference, open the [label location guide](/installation-guide.html).
 
 These are the names from AS/NZS 4777.1:2024 as listed in SAA Labelling Support – Grid-connected Systems v1.2:
 
@@ -25,7 +27,7 @@ These are the names from AS/NZS 4777.1:2024 as listed in SAA Labelling Support �
 | MAIN SWITCH (INDEPENDENT) | Main switch for the IES independent supply |
 | ISOLATOR (GRID INPUT) | Overcurrent device for the independent inverter a.c. input port |
 
-“Mains” or “normal” may be used instead of “grid”, so MAIN SWITCH (MAINS) is acceptable. What is not acceptable is a name that appears nowhere in the list.
+**More than one supplementary supply?** The guide gives MAIN SWITCH (SOLAR INVERTER) as an example of added source information in this situation. Ask the installer which identifiers distinguish the supplies on this particular board. Do not apply the longer name to every kit by default.
 
 ## Why the shutdown procedure sets the vocabulary
 
@@ -33,16 +35,13 @@ The shutdown procedure has to sit adjacent to and be visible from the equipment,
 
 The cheapest way to get this right: write the shutdown procedure first, then copy the device names out of it onto the switch labels — character for character, including the brackets.
 
-## Where the labels actually go
+## Example: adding a battery to an existing PV system
 
-- **Grid main switch** at the main switchboard: MAIN SWITCH (GRID).
-- **Inverter supply** at the same board: MAIN SWITCH (INVERTER).
-- **Battery backup circuit** at the board that carries the backup loads: MAIN SWITCH (ALTERNATIVE).
-- **Independent supply**, where the inverter is not connected to the grid: MAIN SWITCH (INDEPENDENT).
-- **Sub-board fed by the inverter**: MAIN ISOLATOR (GRID) on the board's main isolator.
-- **Independent inverter a.c. input port**: ISOLATOR (GRID INPUT).
+An installer has a grid-connected PV system and plans to add storage. The existing label list already includes MAIN SWITCH (INVERTER). Should the printer replace it with MAIN SWITCH (ALTERNATIVE)? **Not on the basis of a battery order alone.** Check the updated switchboard schedule. If the design retains the supplementary supply and introduces a separate alternative supply, the two switches have different functions. Mark each device separately on the proof.
 
-On a battery system, the same logic applies to the d.c. side: the battery and PV array d.c. isolators each need a label that matches the name used in the procedure.
+For a retrofit order, send a marked-up list showing which labels stay in place, which need replacing and which are new. Include the updated [shutdown procedure wording](/learn/shutdown-procedure-label-terminology.html) and check the [multiple supplies warning](/learn/multiple-supplies-warning-label.html) separately. A warning for the board does not identify the individual switches.
+
+If several crews use the same kit, put the approved revision date on the artwork file. Before reordering, check that no equipment or supply arrangement has changed since that revision.
 
 ## Mismatches we see in artwork
 
@@ -52,9 +51,13 @@ On a battery system, the same logic applies to the d.c. side: the battery and PV
 - One label for two physically separate switches.
 - The switch is labelled but the shutdown procedure is missing, so the labels have nothing to be consistent with.
 
-## In our kits
+## Which kit should I compare with my switchboard schedule?
 
-The [Grid label kit (56 pcs)](/kits/grid-pv-label-kit.html) includes main switch labels for grid, inverter, alternative and other supplies, plus the isolator labels and the shutdown / energise label with a signature line. The [Battery label kit (33 pcs)](/kits/battery-bess-label-kit.html) adds alternative supply, battery supply and backup circuit labels, with two shutdown procedures. If your naming differs from ours, [custom kits](/custom-label-kits.html) are printed to your exact wording from 100 sets.
+- **New rooftop PV:** check the [56-piece grid kit](/kits/grid-pv-label-kit.html) for the switch, isolator and shutdown labels on your list.
+- **Battery retrofit:** compare the [33-piece battery kit](/kits/battery-bess-label-kit.html) with the equipment supplier’s pack so you can flag missing or duplicate items.
+- **New PV and storage:** use the [combined label checklist](/learn/solar-battery-label-checklist-australia.html) and mark the switch names for each supply.
+
+For a mixed order, [request a combined kit quote](/quote.html?kit=mixed) with the inverter and battery models, quantity and approved switch names.
 
 ## Checklist before you print
 
@@ -72,7 +75,7 @@ MAIN SWITCH (GRID), MAIN SWITCH (INVERTER), MAIN SWITCH (ALTERNATIVE), MAIN SWIT
 
 ### Can I use my own switch names if they are clearer?
 
-No. The names come from the standard, and the shutdown procedure and the device labels must match each other. Clearer wording that is not in the standard creates a mismatch an inspector will pick up.
+Start with the device name applicable to your design. Where additional source identification is needed, have the installer confirm the wording and carry it through to the shutdown procedure and the artwork.
 
 ### Does a battery-only system need main switch labels?
 
