@@ -5,7 +5,8 @@ Daily content: add a Markdown file to content/learn/ (copy _template.md), then r
 Output is written to the repo root (GitHub Pages serves it as-is)."""
 import os, re, json, glob, html, datetime
 from md import convert, front_matter
-from siteconf import SITE, KITS, NAV, FAQ, FACTORY
+from siteconf import SITE, KITS, FAQ, FACTORY
+from trade import masthead, catalogue, home_intro, product_intro, oem_intro, state_field, real_gallery
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TODAY = datetime.date.today().isoformat()
@@ -71,31 +72,17 @@ def quote_url(kit='', qty=''):
     return '/quote.html' + ('?' + '&'.join(params) if params else '')
 
 def tier_bar(oem=False):
-    if oem:
-        items = [
-            ("Free artwork check", "Full PDF proof of every label within 1 business day"),
-            ("Sample / trial pack", "Pre-production sample kit in ~2 days (<100 kits)"),
-            ("OEM volume breaks", "Tiered factory pricing at 100 · 300 · 500 · 1,000+ kits"),
-            ("Private-label dispatch", "Logo, SKU & barcode packed in ~7 days to AU / NZ"),
-        ]
-    else:
-        items = [
-            ("Free PDF proof", "Full label list & artwork proof in 1 business day"),
-            ("Sample / trial (<100)", "Test materials, adhesive & wording in ~2 days"),
-            ("Volume price breaks", "Tiered factory pricing at 100 · 300 · 500 · 1,000+ kits"),
-            ("Fast AU / NZ dispatch", "Bulk production in ~7 days after proof sign-off"),
-        ]
+    items = [
+        ('Free PDF proof', 'Check artwork and packaging' if oem else 'Check sizes, wording and count'),
+        ('Sample or trial', 'Ask about runs under 100 kits'),
+        ('Compare quotes', '100, 300, 500 or 1,000+ kits'),
+        ('Production time', 'Typically 7 days after approval, depending on volume'),
+    ]
     cells = "".join(f'<div class="tier-item"><b>{a}</b><span>{b}</span></div>' for a, b in items)
     return f'<div class="tier-bar"><div class="wrap">{cells}</div></div>'
 
 def header(active, kit=''):
-    links = "".join(f'<a href="{h}"{" class=on" if h == active else ""}>{t}</a>' for h, t in NAV)
-    return f'''<header class="top"><div class="wrap">
-<a class="brand" href="/" aria-label="Solarlabel home"><img src="/assets/solarlabel-logo.svg" alt="Solarlabel – PV + BESS label kits" width="230" height="47"></a>
-<nav class="nav" id="nav">{links}</nav>
-<a class="btn btn-y btn-sm" href="{quote_url(kit)}">Get a quote</a>
-<button class="menu" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="Menu">Menu</button>
-</div></header>'''
+    return masthead(active, kit, WA)
 
 def track_js():
     aw = SITE["google_ads_id"]
@@ -169,13 +156,6 @@ def write(path, content, prio="0.7", lastmod=TODAY):
     open(fp, "w", encoding="utf-8").write(content)
     PAGES.append((path, lastmod, prio))
 
-def kit_cards():
-    return '<div class="grid g3">' + "".join(f'''<a class="kit" href="/kits/{k['slug']}.html"><div class="kit-img"><img src="{k['img']}" alt="{E(k['name'])}" loading="lazy"></div>
-<div class="kit-body"><span class="tag {k['tagc']}">{k['tag']}</span><h3>{k['name']}</h3><p class="muted" style="font-size:15px;margin:0">{k['short']}</p><span class="more">View kit →</span></div></a>''' for k in KITS) + f'''</div>
-<div class="kit" style="margin-top:22px;flex-direction:row;align-items:center;gap:24px;padding:26px 28px;text-decoration:none" >
-<div style="flex:1"><span class="tag">CUSTOM · OEM</span><h3 style="margin-top:8px">Your own kit, your own brand</h3><p class="muted" style="margin:0">Match the kit you sell today, change counts and sizes, add your logo, barcode and installer contact card.</p></div>
-<a class="btn btn-d" href="/custom-label-kits.html">Custom kits →</a></div>'''
-
 # ---------------------------------------------------------------- articles
 def load_articles():
     arts = []
@@ -209,41 +189,9 @@ def rel_guides(slugs, title="Related guides", lead=""):
 def page_home(arts):
     stats = "".join(f'<div class="stat"><b>{a}</b><span>{b}</span></div>' for a, b in FACTORY)
     body = f'''{header('/')}
-<section class="hero" style="padding:0"><div class="wrap"><div>
-<span class="eyebrow">For Australian installers &amp; wholesalers</span>
-<h1>Solar PV &amp; battery label kits</h1>
-<p class="lead">Choose a 56-piece grid kit or a 33-piece battery kit. For a hybrid system, send us your inverter and battery models so we can quote one combined set.</p>
-<div class="hero-cta"><a class="btn btn-y" href="/quote.html">Get tiered pricing &amp; PDF proof</a><a class="btn btn-o" href="/quote.html?qty=sample">Free proof / sample pack</a></div>
-<p class="hero-sub">Know your system type? <a href="#choose-kit">Pick a kit below ↓</a> · Or <a href="{WA}" rel="noopener">send a kit photo on WhatsApp</a></p>
-<ul class="ticks"><li>Free PDF proof in 1 business day</li><li>Sample &amp; trial packs (&lt;100 kits)</li><li>Volume breaks: 100 · 300 · 500 · 1,000+ kits</li></ul>
-</div><div class="hero-art">
-<img class="h-site" src="/assets/labels/pv-site-information.webp" alt="PV (Solar) site information sign" width="1201" height="846">
-<img class="h-es" src="/assets/labels/hero-es-sign.webp" alt="ES reflective sign" width="881" height="873">
-<img class="h-pv" src="/assets/labels/hero-pv-dp.webp" alt="PV DP reflective sign" width="863" height="856">
-<img class="h-danger" src="/assets/labels/b7-danger-battery-explosion.webp" alt="DANGER risk of battery explosion sign" width="899" height="900">
-<img class="h-array" src="/assets/labels/g56-solar-array-located.webp" alt="Solar array located label" width="803" height="318">
-<img class="h-dp" src="/assets/labels/g56-pv-string-dp.webp" alt="Warning PV string disconnection point label" width="900" height="306">
-</div></div></section>
-<div class="strip"><div class="wrap">
-<div><span class="dot" style="background:var(--green)">AS</span><span><b>AS/NZS labelling</b>5033 · 5139 · 4777.1 · 3000</span></div>
-<div><span class="dot" style="background:var(--navy2)">PDF</span><span><b>Full proof first</b>Approve before printing</span></div>
-<div><span class="dot" style="background:#b88a00">UV</span><span><b>Outdoor materials</b>UV laminate, reflective, engraved</span></div>
-<div><span class="dot" style="background:var(--red)">2d</span><span><b>Samples in ~2 days</b>Bulk in ~7 days</span></div>
-</div></div>
-<section id="choose-kit"><div class="wrap"><div class="head"><span class="eyebrow">Choose by installation</span><h2>What are you labelling?</h2>
-<p class="lead">Select a kit to start your quote. You can change the selection before sending.</p></div>
-<div class="grid g3 pick">
-<div class="card"><h3>Grid-connected solar PV</h3><p>For rooftop solar without a battery. The 56-piece kit includes a site information book, PV signs, cable tags and switchboard labels.</p>
-<p><a class="btn btn-y" href="/quote.html?kit=grid-pv-label-kit">Quote grid kit</a><a href="/kits/grid-pv-label-kit.html">See grid kit contents →</a></p></div>
-<div class="card"><h3>Battery retrofit</h3><p>Adding storage to an existing system? Start with the 33-piece battery kit. Tell us the battery model and chemistry for the ES sign.</p>
-<p><a class="btn btn-y" href="/quote.html?kit=battery-bess-label-kit">Quote battery kit</a><a href="/kits/battery-bess-label-kit.html">See battery kit contents →</a></p></div>
-<div class="card"><h3>Solar PV + battery</h3><p>For a new hybrid installation, send both models and your switch names. Review the PV and battery labels together on one proof.</p>
-<p><a class="btn btn-y" href="/quote.html?kit=mixed">Quote PV + battery</a><a href="/learn/solar-battery-label-checklist-australia.html">Check the label list →</a></p></div>
-</div>
-<p class="note">Need a different set? <a href="/quote.html?kit=off-grid-label-kit">Quote an off-grid kit</a> or <a href="/quote.html?kit=custom">request custom packaging and labels</a> from 100 kits.</p></div></section>
-<section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">Generic kits</span><h2>Start from a proven kit. Adjust anything.</h2>
-<p class="lead">Our standard kits are built from real production artwork for Australian installs. Use them as-is, or change counts, sizes and wording for your market.</p></div>
-{kit_cards()}</div></section>
+{home_intro()}
+{catalogue(home=True)}
+{real_gallery('home')}
 <section><div class="wrap split"><div>
 <span class="eyebrow">Before printing</span><h2>What to check on your label proof</h2>
 <p class="lead">Compare the proof with your equipment list and shutdown procedure. Use the <a href="/installation-guide.html">illustrated installation guide</a> to check which labels go together.</p>
@@ -276,16 +224,8 @@ def page_home(arts):
 
 def page_kits_index():
     c, cl = crumbs([("Home", "/"), ("Label kits", None)])
-    body = f'''{header('/kits/')}<section class="page-hero"><div class="wrap">{c}<span class="eyebrow">Label kits</span><h1>Solar &amp; battery label kits</h1>
-<p class="lead">Three generic kits built from production artwork, plus custom kits made to your schedule. Each kit is designed around the AS/NZS labelling requirements and proofed before printing.</p></div></section>
-<section><div class="wrap">{kit_cards()}</div></section>
-<section class="alt"><div class="wrap"><div class="head"><h2>Which kit do I need?</h2></div><div class="tblwrap"><table class="tbl">
-<tr><th>System</th><th>Kit</th><th>Key labels</th></tr>
-<tr><td>Grid-connected PV only</td><td><a href="/kits/grid-pv-label-kit.html">Grid label kit (56 pcs)</a></td><td>PV DP sign, PV string disconnection point, loads must be isolated, ceiling-space D.C., multiple supplies, shutdown</td></tr>
-<tr><td>PV + battery (hybrid / backup)</td><td>Grid kit + <a href="/kits/battery-bess-label-kit.html">Battery kit (33 pcs)</a>, or a combined custom kit</td><td>Adds ES signs, DANGER signs, multiple mode IES, alternative supply, battery shutdown</td></tr>
-<tr><td>Battery retrofit</td><td><a href="/kits/battery-bess-label-kit.html">Battery label kit (33 pcs)</a></td><td>ES signs, DANGER signs, restricted access, PPE, electrolyte burns, battery isolator and rating labels</td></tr>
-<tr><td>Off-grid / stand-alone</td><td><a href="/kits/off-grid-label-kit.html">Off-grid kit</a></td><td>DANGER signs, ES sign, D.C. isolator warnings, numbered isolators, off-grid shutdown</td></tr>
-</table></div></div></section>{cta()}{footer()}'''
+    body = f'''{header('/kits/')}{catalogue()}
+<section class="alt"><div class="wrap"><h2>Ordering for different sites?</h2><p>Include your state or territory and mark any differences in the installer’s label schedule. For a PV job, specify the PV sign and any ceiling-space sign material. For a battery job, tell us the model and chemistry.</p><a class="btn trade-btn" href="/quote.html?kit=custom">Request a tailored set</a></div></section>{footer()}'''
     write("/kits/", head("Solar PV, Battery & Off-grid Label Kits | Solarlabel", "Compare Solarlabel grid-connected PV, battery/BESS and off-grid warning label kits for Australian installs, or build a custom kit with your brand.", "/kits/", cl) + body, "0.9")
 
 KIT_GUIDES = {
@@ -312,12 +252,10 @@ def page_kit(k):
         'battery-bess-label-kit': 'Tell us the battery make, model and chemistry. Check the ES sign against the battery safety data sheet and compare the switch names with your shutdown procedure. <a href="/quote.html?kit=mixed">Adding solar panels too? Request a combined quote.</a>',
         'off-grid-label-kit': 'Send your approved shutdown procedure and the isolator names. Check that each numbered label matches the corresponding device before you sign off the artwork.'
     }[kit]
-    body = f'''{header('/kits/', kit)}<section class="page-hero"><div class="wrap">{c}<span class="eyebrow">{k['tag']}</span><h1>{k['name']}</h1><p class="lead">{k['short']}</p>
-<div class="hero-cta"><a class="btn btn-y" href="{quote_url(k['slug'])}">Get tiered pricing &amp; PDF proof</a><a class="btn btn-o" href="{quote_url(k['slug'], 'sample')}">Request sample / trial pack</a></div>
-<p class="hero-sub">Testing before a bulk order? Ask for a free PDF proof or trial pack (&lt;100 kits) · <a href="{WA}" rel="noopener">WhatsApp {SITE['whatsapp_display']}</a></p></div></section>
+    body = f'''{header('/kits/', kit)}{product_intro(k, c, WA)}
 {tier_bar()}
-<section><div class="wrap split"><img class="ph" src="{k['img']}" alt="{E(k['name'])}"><div><h2>What is in the kit</h2><ul class="checks">{pts}</ul>
-<p class="muted">{k['example']}</p><p class="note"><b>Before you order:</b> {briefing}</p></div></div></section>
+<section id="contents"><div class="wrap split"><div><h2>What’s in the kit</h2><ul class="checks">{pts}</ul></div>
+<div><h2>Check your layout</h2><p>{briefing}</p><p class="note">{k['example']}</p><a class="text-link" href="{quote_url(kit)}">Request a PDF proof →</a></div></div></section>
 <section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">Label designs</span><h2>Key labels and where they go</h2><p class="lead">Artwork shown from our production files. Final wording is confirmed in your proof.</p></div>{lab_cards(k['labels'])}
 <p style="margin-top:22px"><a href="/installation-guide.html">See the full installation location guide →</a></p></div></section>
 {rel_guides(KIT_GUIDES.get(kit, []), "Related guides for this kit")}
@@ -329,10 +267,7 @@ def page_custom():
     pairs = [("Can you copy our existing kit?", "Yes. Send photos or the PDF. We match it, flag wording or size problems against the AS/NZS requirements, and send a proof."),
              ("Can the kit carry our brand?", "Yes. Logo, product code, barcode, bag label and an installer contact card can all be added."),
              ("What is the minimum order?", "Sample and trial packs (<100 kits) are available first so you can test materials and wording in ~2 days. Custom private-label production starts from 100 kits, with volume breaks at 100, 300, 500 and 1,000+ kits.")]
-    body = f'''{header('/custom-label-kits.html', 'custom')}<section class="page-hero"><div class="wrap">{c}<span class="eyebrow">Custom &amp; OEM · Sample packs &amp; 100+ bulk tiers</span><h1>Private-label solar and battery sticker kits</h1>
-<p class="lead">We print and pack warning labels for Australian wholesalers and installers. Start with your own label list or adapt a standard kit. Review the wording, quantities and branded packaging on a free PDF proof before printing.</p>
-<div class="hero-cta"><a class="btn btn-y" href="{quote_url('custom')}">Get OEM tiered pricing</a><a class="btn btn-o" href="{quote_url('custom', 'sample')}">Free PDF proof / sample kit</a></div>
-<p class="hero-sub">Send photos of your current kit on <a href="{WA}" rel="noopener">WhatsApp {SITE['whatsapp_display']}</a> or <a href="/kits/">compare standard kits →</a></p></div></section>
+    body = f'''{header('/custom-label-kits.html', 'custom')}{oem_intro(c, WA)}
 {tier_bar(oem=True)}
 <section class="alt"><div class="wrap"><h2>What to send for an OEM quote</h2><p class="lead">Email a photo of a laid-out kit or a label schedule. If you sell several models, mark which labels stay the same and which change with the inverter or battery.</p>
 <ul class="checks"><li><b>Per model:</b> equipment model, approved switch names and shutdown wording.</li><li><b>Per pack:</b> label sizes, quantities, materials and any labels already supplied with the equipment.</li><li><b>Per order:</b> number of kits for each version, product codes, barcode artwork and bag branding.</li></ul>
@@ -345,6 +280,7 @@ def page_custom():
 <div class="card"><div class="ico">☀️</div><h3>Right material per location</h3><p>UV-laminated vinyl, reflective film, engraved phenolic plaques, cable tags with eyelets.</p></div>
 <div class="card"><div class="ico">🔁</div><h3>Same spec on reorder</h3><p>Approved artwork and packing are kept on file. Reorders are identical unless you change them.</p></div>
 </div></div></section>
+{real_gallery('oem')}
 <section class="alt"><div class="wrap split"><div><span class="eyebrow">What we check in your artwork</span><h2>We point out problems before printing</h2>
 <ul class="checks"><li>Wrong UN number on the ES sign (lithium-ion = UN 3480)</li><li>DANGER signs smaller than 175 × 175 mm</li><li>Disconnection point text below 10 mm letter height</li><li>Switch names that do not match the shutdown procedure, or names not used by AS/NZS 4777.1</li><li>Spelling: ISOLATER, DE_ENERGIZE, CIRCUCITS, OGG GRID…</li><li>Missing labels for the system type (e.g. multiple mode inverter wording)</li></ul></div>
 <img class="ph" src="/assets/img/photo-packaged-kits.webp" alt="Packed custom solar label kits" loading="lazy"></div></section>
@@ -469,6 +405,7 @@ def page_about():
     body = f'''{header('')}<section class="page-hero"><div class="wrap">{c}<span class="eyebrow">Factory &amp; quality</span><h1>An independent label factory focused on solar</h1>
 <p class="lead">Solarlabel is the solar label line of a printing factory in Dongguan, China. We make PV, battery and off-grid label kits for Australian installers, wholesalers and distributors.</p></div></section>
 <section><div class="wrap"><div class="stats">{stats}</div></div></section>
+{real_gallery('factory')}
 <section class="alt"><div class="wrap split"><div><h2>Quality checks on every kit</h2><ul class="checks"><li>Wording checked against the AS/NZS labelling requirements at proof stage</li><li>Size and letter-height check on every label</li><li>Colour checked against approved sample</li><li>Piece count checked per kit before packing</li><li>Approved artwork and spec kept on file for reorders</li></ul></div>
 <img class="ph" src="/assets/img/photo-warning-plaque-layout.webp" alt="Solar warning plaques in production" loading="lazy"></div></section>
 <section><div class="wrap split"><img class="ph" src="/assets/img/jerry.jpg" alt="Jerry, Solarlabel sales" style="max-width:360px" loading="lazy"><div><h2>Talk to Jerry</h2><p class="lead">Send your label list or current kit. You get a proof of every label and a tiered factory price.</p>
@@ -501,14 +438,24 @@ QUOTE_JS = """
     'custom':'Changes to your current label list, logo, barcode and packing',
     'unsure':'What are you installing? Tell us what you know so far.'
   };
-  function updateHint(){document.getElementById('m').placeholder=hints[s.value]||hints.unsure;}
+  var state=f.elements.namedItem('state'),country=document.getElementById('ct');
+  if(qs.get('state') && Array.from(state.options).some(o=>o.value===qs.get('state'))){state.value=qs.get('state');document.getElementById('site-options').open=true;}
+  if(s.value==='custom' && ['Match an existing kit','Add our logo and barcode','Build a new label list'].includes(qs.get('brief')))document.getElementById('m').value=qs.get('brief');
+  function updateHint(){
+    document.getElementById('m').placeholder=hints[s.value]||hints.unsure;
+    state.parentElement.hidden=country.value!=='Australia';
+    document.getElementById('pv-options').hidden=s.value==='battery-bess-label-kit';
+    document.getElementById('selection').textContent=[s.value==='unsure'?'Help me choose a kit':kitName(),state.parentElement.hidden?'':state.value,qi.value.trim()].filter(Boolean).join(' · ');
+  }
+  country.onchange=state.onchange=updateHint;
   s.addEventListener('change',updateHint);updateHint();
   var chips=Array.from(f.querySelectorAll('.qchip'));
   function defaultBtnText(){
     return (qi.value && qi.value.toLowerCase().indexOf('sample')!==-1)?'Request sample & PDF proof':'Get tiered quote & PDF proof';
   }
   function syncChips(){
-    chips.forEach(function(c){c.classList.toggle('on',c.getAttribute('data-q')===qi.value);});
+    updateHint();
+    chips.forEach(function(c){const selected=c.dataset.q===qi.value;c.classList.toggle('on',selected);c.setAttribute('aria-pressed',String(selected));});
     if(sub && !sub.disabled)sub.textContent=defaultBtnText();
   }
   chips.forEach(function(c){
@@ -525,6 +472,12 @@ QUOTE_JS = """
     var d={_subject:'Quote request - '+(v('co')||v('n')), _template:'table', _captcha:'false',
       Name:v('n'), Company:v('co'), Email:v('em'), Country:v('ct'),
       Kit:kitName(), Quantity:v('q')||'Not specified (send tiered breaks)', Notes:v('m'), Source:slSrc(), Page:location.href};
+    const details=[];
+    for(const [name,label] of Object.entries({state:'State',phase:'Phase',isolators:'Rooftop isolators',ceiling:'Ceiling-space sign'})){
+      const field=f.elements.namedItem(name);
+      if(field.value&&!field.closest('[hidden]'))details.push(label+': '+field.value);
+    }
+    d.Notes=[details.join('; '),d.Notes].filter(Boolean).join('\\n');
     if(KEY)d.access_key=KEY;
     return d;
   }
@@ -578,25 +531,29 @@ def page_quote():
     ]
     chips = "".join(f'<span class="qchip" role="button" tabindex="0" data-q="{E(val)}">{E(lbl)}</span>' for val, lbl in tiers)
     body = f'''{header('')}<section class="hero quote-hero" style="padding:0"><div class="wrap" style="align-items:start">
-<div><span class="eyebrow">Factory quote · Free PDF proof in 1 business day</span><h1>Get tiered pricing, a PDF proof or a sample pack</h1>
-<p class="lead">Testing our labels first or ordering in bulk? Pick a sample / trial pack (&lt;100 kits) or your volume tier — we send a full PDF proof of every label and factory price breaks within 1 business day.</p>
-<ul class="ticks" style="margin:18px 0"><li>Sample / trial packs (&lt;100 kits) ready in ~2 days</li><li>Volume price breaks: 100 · 300 · 500 · 1,000+ kits</li><li>No obligation until you approve the PDF proof</li></ul>
-<p style="color:#cbd5e1">Already have a photo or label list? Send it on <a style="color:var(--yellow)" href="{WA}" rel="noopener">WhatsApp {SITE['whatsapp_display']}</a> or email <a style="color:var(--yellow)" href="mailto:{SITE['email']}">{SITE['email']}</a>.</p></div>
-<form class="form" id="qf">
+<div><span class="kicker">Trade enquiries</span><h1>Request a quote or sample</h1>
+<p id="selection" aria-live="polite">Choose a kit below or ask us to help.</p>
+<p class="quote-info">Custom printing starts at 100 kits. For a smaller trial, ask us to confirm sample and freight costs. We’ll send a free PDF proof before printing.</p>
+<div class="actions"><a class="text-link" href="{WA}">WhatsApp a photo</a><a class="text-link" href="mailto:{SITE['email']}">Email a label list</a></div></div>
+<form class="form" id="qf" data-component="quote-form">
 <div id="qfields">
-<h2 style="margin:0;font-size:20px">Request pricing &amp; free PDF proof</h2>
-<small>Only your name and email are required — takes 30 seconds.</small>
-<div class="row"><div><label for="n">Name *</label><input id="n" name="Name" required autocomplete="name"></div><div><label for="co">Company</label><input id="co" name="Company" autocomplete="organization"></div></div>
-<div class="row"><div><label for="em">Email *</label><input id="em" name="Email" type="email" required autocomplete="email"></div><div><label for="ct">Country</label><select id="ct" name="Country"><option>Australia</option><option>New Zealand</option><option>Other</option></select></div></div>
+<h2 style="margin:0;font-size:20px">Your details</h2>
+<small>Only your name and email are required.</small>
+<div class="row"><div><label for="n">Name *</label><input id="n" name="Name" required autocomplete="name"></div><div><label for="em">Email *</label><input id="em" name="Email" type="email" required autocomplete="email"></div></div>
+<div class="row"><div><label for="co">Company</label><input id="co" name="Company" autocomplete="organization"></div><div><label for="ct">Country</label><select id="ct" name="Country"><option>Australia</option><option>New Zealand</option><option>Other</option></select></div></div>
 <div class="row"><div><label for="k">Kit</label><select id="k" name="Kit"><option value="unsure">Not sure yet</option>{kits}<option value="custom">Custom / OEM kit</option><option value="mixed">PV + battery combined</option></select></div><div><label for="q">Quantity or stage</label><input id="q" name="Quantity" placeholder="Tap a tier below or type qty"></div></div>
-<div class="qty-chips" aria-label="Quick quantity tiers">{chips}</div>
+<div class="qty-chips" role="group" aria-label="Quick quantity tiers">{chips}</div>
+<details id="site-options"><summary>Site details (optional)</summary><div>
+<div class="row">{state_field()}<label>System phase<select name="phase"><option value="">Not sure</option><option>Single phase</option><option>Three phase</option></select></label></div>
+<div class="row" id="pv-options"><label>Rooftop isolators<select name="isolators"><option value="">Not sure</option><option>Fitted</option><option>Not fitted</option></select></label><label>Ceiling-space sign<select name="ceiling"><option value="">Not specified</option><option>Engraved plaque</option><option>Other (see notes)</option></select></label></div>
+<small>We use these details to prepare your proof. Confirm the final label list with your installer.</small></div></details>
 <label for="m">Notes (optional)</label><textarea id="m" name="Notes" placeholder="Inverter / battery brand, label list, branding…"></textarea>
 <button class="btn btn-y" type="submit">Get tiered quote &amp; PDF proof</button>
 <small>Free PDF proof included. Need to attach photos or a PDF? Email <a href="mailto:{SITE['email']}">{SITE['email']}</a> or use WhatsApp.</small>
 </div>
 <div id="qdone" hidden>
 <h3 style="margin:0">Request sent</h3>
-<p style="margin-top:12px">Thank you — your request is with us. We reply within 1 business day with the confirmed label list, PDF proof and tiered factory pricing.</p>
+<p style="margin-top:12px">Thank you. We’ll reply within one business day to confirm your requirements and the next steps for pricing or samples.</p>
 <p>Want to add photos or your current kit PDF? Send them on <a href="{WA}" rel="noopener">WhatsApp {SITE['whatsapp_display']}</a> or <a href="mailto:{SITE['email']}">{SITE['email']}</a> and we will attach them to the same request.</p>
 </div>
 <div id="qst" class="qmsg" hidden></div>
